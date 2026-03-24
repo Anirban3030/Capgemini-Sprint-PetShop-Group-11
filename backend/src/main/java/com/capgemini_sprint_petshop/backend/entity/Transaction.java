@@ -1,4 +1,5 @@
 package com.capgemini_sprint_petshop.backend.entity;
+
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.Date;
