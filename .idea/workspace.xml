@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5e78309a-a27c-4dfb-b908-4dc09db8e0cb" name="Changes" comment="" />
+    <list default="true" id="5e78309a-a27c-4dfb-b908-4dc09db8e0cb" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -71,7 +73,7 @@
   <component name="RunManager">
     <configuration name="BackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.capgemini_sprint_petshop.backend.BackendApplication" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.capgemini_sprint_petshop_group11.backend.BackendApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -94,7 +96,7 @@
       <updated>1774363790582</updated>
       <workItem from="1774363791854" duration="5785000" />
       <workItem from="1774415293647" duration="167000" />
-      <workItem from="1774415481651" duration="191000" />
+      <workItem from="1774415481651" duration="4047000" />
     </task>
     <servers />
   </component>
