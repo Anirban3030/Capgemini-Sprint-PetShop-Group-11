@@ -1,4 +1,4 @@
-package com.petshop.backend.controller;
+package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.petshop.backend.dto.VaccinationDTO;
 import com.petshop.backend.service.VaccinationService;
@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-
 
 @RestController
 @RequestMapping("/vaccinations")

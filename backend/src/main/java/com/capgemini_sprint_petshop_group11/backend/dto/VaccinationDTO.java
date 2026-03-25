@@ -1,4 +1,4 @@
-package com.petshop.backend.dto;
+package com.capgemini_sprint_petshop_group11.backend.dto;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
