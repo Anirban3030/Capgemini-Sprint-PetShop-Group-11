@@ -1,8 +1,8 @@
 package com.capgemini_sprint_petshop_group11.backend.service;
 
-import com.petshop.backend.dto.VaccinationDTO;
-import com.petshop.backend.entity.Vaccination;
-import com.petshop.backend.repository.VaccinationRepository;
+import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
+import com.capgemini_sprint_petshop_group11.backend.entity.Vaccination;
+import com.capgemini_sprint_petshop_group11.backend.repository.VaccinationRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
