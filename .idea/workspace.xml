@@ -5,7 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5e78309a-a27c-4dfb-b908-4dc09db8e0cb" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/CategoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/CategoryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/PetController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/PetController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/CustomerDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/CustomerDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetCategoryDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetCategoryDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Address.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Address.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Employee.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Employee.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Pet.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Pet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetCategory.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetCategory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetFood.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetFood.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Supplier.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Supplier.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Transaction.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/TransactionServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/TransactionServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,6 +31,7 @@
   <component name="CopilotPersistence">
     <persistenceIdMap>
       <entry key="_D:/Capgemini Sprint Group 11/Capgemini Spring PetShop group 11" value="3BOcvjomdQJQmFUaQZB0fhoGlH0" />
+      <entry key="_D:/Capgemini Sprint Group 11/Capgemini-Sprint-PetShop-Group-11" value="3BSGVnPme6goXIBtFi9Ua6kZCFA" />
     </persistenceIdMap>
   </component>
   <component name="FileTemplateManagerImpl">
@@ -44,35 +61,44 @@
     <option name="showLibraryContents" value="true" />
     <option name="showVisibilityIcons" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.BackendApplication.executor": "Run",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Capgemini Sprint Group 11/Capgemini-Sprint-PetShop-Group-11&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Problems&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Capgemini Sprint Group 11\Capgemini-Sprint-PetShop-Group-11\backend\src\main\java\com.capgemini_sping_petshop_group11.backend" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="BackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="17" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="Capgemini-Sprint-PetShop-Group-11" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.capgemini_sprint_petshop_group11.backend.BackendApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -82,8 +108,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.31033.145" />
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.32098.37" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.32098.37" />
       </set>
     </attachedChunks>
   </component>
@@ -97,11 +123,19 @@
       <workItem from="1774363791854" duration="5785000" />
       <workItem from="1774415293647" duration="167000" />
       <workItem from="1774415481651" duration="4047000" />
+      <workItem from="1774475082848" duration="64000" />
+      <workItem from="1774475172999" duration="501000" />
+      <workItem from="1774475698547" duration="409000" />
+      <workItem from="1774477841386" duration="103000" />
+      <workItem from="1774478068379" duration="688000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="application.properties" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

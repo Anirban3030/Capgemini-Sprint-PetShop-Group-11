@@ -11,8 +11,6 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
-import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
-import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
 
 @Service
 @Transactional
