@@ -1,4 +1,4 @@
-package com.petshop.backend.entity;
+package com.capgemini_sprint_petshop_group11.backend.entity;
 
 import jakarta.persistence.*;
 import java.util.List;

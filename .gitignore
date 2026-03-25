@@ -1,2 +1,16 @@
-.idea
-.vscode
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Environment & Secrets
+*.env
+application-local.properties
+application-prod.properties
+application-secret.properties
