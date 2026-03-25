@@ -1,3 +1,4 @@
+<<<<<<< HEAD:backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Employee.java
 package com.capgemini_sprint_petshop_group11.backend.entity;
 
 import jakarta.persistence.*;
@@ -16,6 +17,26 @@ import lombok.AllArgsConstructor;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+=======
+package com.capgemini_sprint_petshop.backend.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.Date;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@EqualsAndHashCode
+@Builder
+
+@Entity
+@Table(name = "employees")
+>>>>>>> de3ebfa8d6ccb6f4ae5b5aad8dc85692c0cfc56b:backend/src/main/java/com/capgemini_sprint_petshop/backend/entity/Employee.java
 public class Employee {
 
     @Id
@@ -49,5 +70,9 @@ public class Employee {
     @ManyToMany(mappedBy = "employees")
     @JsonIgnore
     private List<Pet> pets;
+<<<<<<< HEAD:backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Employee.java
 
 }
+=======
+}
+>>>>>>> de3ebfa8d6ccb6f4ae5b5aad8dc85692c0cfc56b:backend/src/main/java/com/capgemini_sprint_petshop/backend/entity/Employee.java
