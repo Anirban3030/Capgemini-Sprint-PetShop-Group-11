@@ -1,4 +1,4 @@
-package com.petshop.backend.exception;
+package com.capgemini_sprint_petshop_group11.backend.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

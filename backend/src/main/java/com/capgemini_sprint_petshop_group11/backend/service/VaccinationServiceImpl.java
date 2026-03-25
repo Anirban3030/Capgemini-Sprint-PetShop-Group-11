@@ -1,4 +1,4 @@
-package com.petshop.backend.service;
+package com.capgemini_sprint_petshop_group11.backend.service;
 
 import com.petshop.backend.dto.VaccinationDTO;
 import com.petshop.backend.entity.Vaccination;
@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
-
 
 @Service
 @Transactional
@@ -25,7 +24,8 @@ public class VaccinationServiceImpl implements VaccinationService {
 
     @Override
     public VaccinationDTO getById(Long id) {
-        Vaccination entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Vaccination not found with id: " + id));
+        Vaccination entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Vaccination not found with id: " + id));
         return mapToDTO(entity);
     }
 
@@ -38,7 +38,8 @@ public class VaccinationServiceImpl implements VaccinationService {
 
     @Override
     public VaccinationDTO update(Long id, VaccinationDTO dto) {
-        Vaccination entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Vaccination not found with id: " + id));
+        Vaccination entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Vaccination not found with id: " + id));
         BeanUtils.copyProperties(dto, entity, "vaccinationId");
         return mapToDTO(repository.save(entity));
     }
