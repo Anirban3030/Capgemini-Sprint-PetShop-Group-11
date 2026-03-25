@@ -1,7 +1,7 @@
 package com.capgemini_sprint_petshop_group11.backend.controller;
 
-import com.petshop.backend.dto.EmployeeDTO;
-import com.petshop.backend.service.EmployeeService;
+import com.capgemini_sprint_petshop_group11.backend.dto.EmployeeDTO;
+import com.capgemini_sprint_petshop_group11.backend.service.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
