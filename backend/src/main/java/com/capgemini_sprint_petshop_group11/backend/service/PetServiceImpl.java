@@ -1,19 +1,18 @@
-package com.petshop.backend.service;
+package com.capgemini_sprint_petshop_group11.backend.service;
 
-import com.petshop.backend.dto.PetDTO;
-import com.petshop.backend.dto.GroomingServiceDTO;
-import com.petshop.backend.dto.VaccinationDTO;
-import com.petshop.backend.entity.Pet;
-import com.petshop.backend.repository.PetRepository;
+import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
+import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
+import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
+import com.capgemini_sprint_petshop_group11.backend.entity.Pet;
+import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
-import com.petshop.backend.repository.PetCategoryRepository;
-import com.petshop.backend.entity.PetCategory;
-
+import com.capgemini_sprint_petshop_group11.backend.repository.PetCategoryRepository;
+import com.capgemini_sprint_petshop_group11.backend.entity.PetCategory;
 
 @Service
 @Transactional
@@ -22,7 +21,6 @@ public class PetServiceImpl implements PetService {
 
     private final PetRepository repository;
     private final PetCategoryRepository categoryRepository;
-
 
     @Override
     public List<PetDTO> getAll() {

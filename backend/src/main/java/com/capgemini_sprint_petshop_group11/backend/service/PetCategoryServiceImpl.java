@@ -1,15 +1,14 @@
-package com.petshop.backend.service;
+package com.capgemini_sprint_petshop_group11.backend.service;
 
-import com.petshop.backend.dto.PetCategoryDTO;
-import com.petshop.backend.entity.PetCategory;
-import com.petshop.backend.repository.PetCategoryRepository;
+import com.capgemini_sprint_petshop_group11.backend.dto.PetCategoryDTO;
+import com.capgemini_sprint_petshop_group11.backend.entity.PetCategory;
+import com.capgemini_sprint_petshop_group11.backend.repository.PetCategoryRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
-
 
 @Service
 @Transactional
@@ -25,7 +24,8 @@ public class PetCategoryServiceImpl implements PetCategoryService {
 
     @Override
     public PetCategoryDTO getById(Long id) {
-        PetCategory entity = repository.findById(id).orElseThrow(() -> new RuntimeException("PetCategory not found with id: " + id));
+        PetCategory entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("PetCategory not found with id: " + id));
         return mapToDTO(entity);
     }
 
@@ -38,7 +38,8 @@ public class PetCategoryServiceImpl implements PetCategoryService {
 
     @Override
     public PetCategoryDTO update(Long id, PetCategoryDTO dto) {
-        PetCategory entity = repository.findById(id).orElseThrow(() -> new RuntimeException("PetCategory not found with id: " + id));
+        PetCategory entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("PetCategory not found with id: " + id));
         BeanUtils.copyProperties(dto, entity, "categoryId");
         return mapToDTO(repository.save(entity));
     }
