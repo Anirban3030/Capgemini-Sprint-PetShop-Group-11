@@ -1,0 +1,16 @@
+package com.capgemini_sprint_petshop_group11.backend.service;
+
+import com.capgemini_sprint_petshop_group11.backend.dto.PetFoodDTO;
+import java.util.List;
+
+public interface PetFoodService {
+    List<PetFoodDTO> getAll();  // ✅ Fixed: was List</>
+    PetFoodDTO getById(Long id);
+    PetFoodDTO create(PetFoodDTO dto);
+    PetFoodDTO update(Long id, PetFoodDTO dto);
+    void delete(Long id);
+    List<PetFoodDTO> getByName(String name);
+    List<PetFoodDTO> getByBrand(String brand);
+    List<PetFoodDTO> getByType(String type);
+    List<PetFoodDTO> getByQuantity(Integer quantity);
+}

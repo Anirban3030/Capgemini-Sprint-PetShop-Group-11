@@ -5,23 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5e78309a-a27c-4dfb-b908-4dc09db8e0cb" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/CategoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/CategoryController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/PetController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/PetController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/CustomerDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/CustomerDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetCategoryDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetCategoryDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/dto/PetDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Address.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Address.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Employee.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Employee.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Pet.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Pet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetCategory.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetCategory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetFood.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/PetFood.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Supplier.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Supplier.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Transaction.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/entity/Transaction.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/TransactionServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/TransactionServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/CategoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/PetCategoryController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,7 +56,7 @@
     &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;AnirbanMondal&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
@@ -127,7 +112,7 @@
       <workItem from="1774475172999" duration="501000" />
       <workItem from="1774475698547" duration="409000" />
       <workItem from="1774477841386" duration="103000" />
-      <workItem from="1774478068379" duration="688000" />
+      <workItem from="1774478068379" duration="3327000" />
     </task>
     <servers />
   </component>
