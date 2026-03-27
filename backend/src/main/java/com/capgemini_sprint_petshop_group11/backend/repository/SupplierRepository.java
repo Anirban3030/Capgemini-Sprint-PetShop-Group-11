@@ -10,7 +10,10 @@ import com.capgemini_sprint_petshop_group11.backend.entity.Supplier;
 @Repository
 public interface SupplierRepository extends JpaRepository<Supplier, Long> {
     List<Supplier> findByName(String name);
+
     List<Supplier> findByContactPerson(String contactPerson);
+
     List<Supplier> findByPhoneNumber(String phoneNumber);
+
     List<Supplier> findByEmail(String email);
 }

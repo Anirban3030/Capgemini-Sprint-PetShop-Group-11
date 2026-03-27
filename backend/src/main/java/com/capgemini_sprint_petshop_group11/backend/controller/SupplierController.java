@@ -2,10 +2,11 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.SupplierDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.SupplierService;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
 
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -27,18 +28,18 @@ public class SupplierController {
     }
 
     @PostMapping
-    public SupplierDTO create(@Valid @RequestBody SupplierDTO dto) {
+    public SupplierDTO create(@RequestBody SupplierDTO dto) {
         return service.create(dto);
     }
 
     @PutMapping("/{id}")
-    public SupplierDTO update(@PathVariable Long id, @Valid @RequestBody SupplierDTO dto) {
+    public SupplierDTO update(@PathVariable Long id, @RequestBody SupplierDTO dto) {
         return service.update(id, dto);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    @PatchMapping("/{id}")
+    public SupplierDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+        return service.patch(id, fields);
     }
 
     @GetMapping("/search/name")
@@ -61,4 +62,12 @@ public class SupplierController {
         return service.getByEmail(email);
     }
 
+    @GetMapping("/page")
+    public Page<SupplierDTO> getPaginated(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "supplierId") String sortField,
+            @RequestParam(defaultValue = "asc") String sortDir) {
+        return service.getPaginated(page, size, sortField, sortDir);
+    }
 }
