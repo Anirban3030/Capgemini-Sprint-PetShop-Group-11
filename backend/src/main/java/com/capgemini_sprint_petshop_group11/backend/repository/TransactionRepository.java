@@ -8,4 +8,15 @@ import java.util.List;
 @Repository
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
     List<Transaction> findByCustomerCustomerId(Long customerId);
+
+    List<Transaction> findByTransactionStatus(String status);
+
+    List<Transaction> findByPetPetId(Long petId);
+
+    List<Transaction> findByTransactionDate(java.util.Date date);
+
+    List<Transaction> findByPetNameContainingIgnoreCase(String petName);
+
+    List<Transaction> findByCustomerFirstNameContainingIgnoreCaseOrCustomerLastNameContainingIgnoreCase(
+            String firstName, String lastName);
 }

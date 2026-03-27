@@ -1,4 +1,4 @@
-package com.petshop.backend.service;
+package com.capgemini_sprint_petshop_group11.backend.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetFoodDTO;
 import java.util.List;

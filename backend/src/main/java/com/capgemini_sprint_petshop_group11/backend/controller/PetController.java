@@ -5,6 +5,8 @@ import com.capgemini_sprint_petshop_group11.backend.service.PetService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -53,7 +55,7 @@ public class PetController {
 
     @GetMapping("/{id}/services")
     public java.util.Map<String, Object> getPetServices(@PathVariable Long id) {
-        return java.util.Map.of(
+        return Map.of(
                 "grooming", service.getPetGroomingServices(id),
                 "vaccinations", service.getPetVaccinations(id));
     }
