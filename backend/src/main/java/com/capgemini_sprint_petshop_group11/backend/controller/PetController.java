@@ -2,10 +2,10 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import lombok.RequiredArgsConstructor;
 
 
 @RestController
@@ -55,8 +55,8 @@ public class PetController {
     @GetMapping("/{id}/services")
     public java.util.Map<String, Object> getPetServices(@PathVariable Long id) {
         return java.util.Map.of(
-            "grooming", service.getPetGroomingServices(id),
-            "vaccinations", service.getPetVaccinations(id)
+                "grooming", service.getPetGroomingServices(id),
+                "vaccinations", service.getPetVaccinations(id)
         );
     }
 

@@ -1,18 +1,19 @@
 package com.capgemini_sprint_petshop_group11.backend.service;
 
-import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
+import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Pet;
+import com.capgemini_sprint_petshop_group11.backend.entity.PetCategory;
+import com.capgemini_sprint_petshop_group11.backend.repository.PetCategoryRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.stream.Collectors;
-import lombok.RequiredArgsConstructor;
-import com.capgemini_sprint_petshop_group11.backend.repository.PetCategoryRepository;
-import com.capgemini_sprint_petshop_group11.backend.entity.PetCategory;
 
 @Service
 @Transactional

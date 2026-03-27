@@ -1,8 +1,8 @@
 package com.capgemini_sprint_petshop_group11.backend.dto;
+
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-
 
 
 @Data
@@ -17,7 +17,6 @@ public class PetDTO {
     private String description;
     private String imageUrl;
     private Long categoryId; // simplified relationship
-
 
 
 }

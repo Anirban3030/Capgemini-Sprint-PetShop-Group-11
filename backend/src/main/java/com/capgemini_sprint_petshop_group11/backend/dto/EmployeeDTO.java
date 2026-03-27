@@ -1,11 +1,11 @@
 package com.capgemini_sprint_petshop_group11.backend.dto;
 
-import java.util.Date;
-
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.Date;
 
 @Getter
 @Setter

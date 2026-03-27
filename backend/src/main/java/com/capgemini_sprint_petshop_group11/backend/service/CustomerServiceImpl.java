@@ -1,19 +1,20 @@
 package com.capgemini_sprint_petshop_group11.backend.service;
 
+import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.CustomerDTO;
+import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
+import com.capgemini_sprint_petshop_group11.backend.entity.Address;
 import com.capgemini_sprint_petshop_group11.backend.entity.Customer;
+import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.TransactionRepository;
-import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.stream.Collectors;
-import lombok.RequiredArgsConstructor;
-import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
-import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
-import com.capgemini_sprint_petshop_group11.backend.entity.Address;
 
 @Service
 @Transactional
@@ -75,11 +76,11 @@ public class CustomerServiceImpl implements CustomerService {
     public List<TransactionDTO> getCustomerTransactions(Long id) {
         getById(id); // verify exists
         return transactionRepository.findByCustomerCustomerId(id).stream()
-            .map(t -> {
-                TransactionDTO dto = new TransactionDTO();
-                BeanUtils.copyProperties(t, dto);
-                return dto;
-            }).collect(Collectors.toList());
+                .map(t -> {
+                    TransactionDTO dto = new TransactionDTO();
+                    BeanUtils.copyProperties(t, dto);
+                    return dto;
+                }).collect(Collectors.toList());
     }
 
     private CustomerDTO mapToDTO(Customer entity) {

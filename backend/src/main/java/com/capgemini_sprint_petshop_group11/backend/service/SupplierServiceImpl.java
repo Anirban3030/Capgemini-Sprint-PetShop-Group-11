@@ -1,20 +1,18 @@
 package com.capgemini_sprint_petshop_group11.backend.service;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-import org.springframework.beans.BeanUtils;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.SupplierDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Address;
 import com.capgemini_sprint_petshop_group11.backend.entity.Supplier;
 import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.SupplierRepository;
-
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional

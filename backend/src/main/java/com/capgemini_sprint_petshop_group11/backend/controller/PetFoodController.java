@@ -2,11 +2,11 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetFoodDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetFoodService;
-import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import lombok.RequiredArgsConstructor;
 
 
 @RestController

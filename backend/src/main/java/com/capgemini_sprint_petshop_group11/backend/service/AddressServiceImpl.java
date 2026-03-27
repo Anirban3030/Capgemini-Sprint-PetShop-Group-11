@@ -3,12 +3,13 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Address;
 import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.stream.Collectors;
-import lombok.RequiredArgsConstructor;
 
 @Service
 @Transactional

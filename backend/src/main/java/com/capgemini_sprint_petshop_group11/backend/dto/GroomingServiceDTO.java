@@ -1,8 +1,8 @@
 package com.capgemini_sprint_petshop_group11.backend.dto;
+
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-
 
 
 @Data
@@ -14,7 +14,6 @@ public class GroomingServiceDTO {
     private String description;
     private Double price;
     private Boolean available;
-
 
 
 }

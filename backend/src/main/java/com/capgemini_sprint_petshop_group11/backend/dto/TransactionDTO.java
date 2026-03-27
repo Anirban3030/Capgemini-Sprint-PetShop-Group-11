@@ -1,9 +1,10 @@
 package com.capgemini_sprint_petshop_group11.backend.dto;
 
-import java.util.Date;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+
+import java.util.Date;
 
 
 @Data
@@ -16,7 +17,6 @@ public class TransactionDTO {
     private Date transactionDate;
     private Double amount;
     private String transactionStatus;
-
 
 
 }

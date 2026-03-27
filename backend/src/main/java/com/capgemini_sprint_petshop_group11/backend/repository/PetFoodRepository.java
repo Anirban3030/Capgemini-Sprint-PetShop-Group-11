@@ -9,7 +9,10 @@ import java.util.List;
 @Repository
 public interface PetFoodRepository extends JpaRepository<PetFood, Long> {
     List<PetFood> findByName(String name);
+
     List<PetFood> findByBrand(String brand);
+
     List<PetFood> findByType(String type);
+
     List<PetFood> findByQuantity(Integer quantity);
 }

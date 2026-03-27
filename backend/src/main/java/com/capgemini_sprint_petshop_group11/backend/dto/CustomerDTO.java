@@ -1,8 +1,8 @@
 package com.capgemini_sprint_petshop_group11.backend.dto;
+
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-
 
 
 @Data
@@ -15,7 +15,6 @@ public class CustomerDTO {
     private String email;
     private String phoneNumber;
     private AddressDTO address;
-
 
 
 }

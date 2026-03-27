@@ -3,10 +3,10 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.CustomerService;
 import com.capgemini_sprint_petshop_group11.backend.service.TransactionService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import lombok.RequiredArgsConstructor;
 
 
 @RestController
@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 public class TransactionController {
 
     private final TransactionService service;
+    private final CustomerService customerService;
 
     @GetMapping
     public List<TransactionDTO> getAll() {
@@ -41,8 +42,6 @@ public class TransactionController {
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
-
-    private final CustomerService customerService;
 
     @GetMapping("/customer/{customerId}")
     public List<TransactionDTO> getCustomerTransactions(@PathVariable Long customerId) {

@@ -2,15 +2,16 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Transaction;
+import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
+import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.TransactionRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.stream.Collectors;
-import lombok.RequiredArgsConstructor;
-import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
-import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
 
 @Service
 @Transactional
