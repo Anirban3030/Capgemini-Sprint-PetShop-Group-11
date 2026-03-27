@@ -73,58 +73,22 @@ public class AddressServiceImpl implements AddressService {
 
     @Override
     public List<AddressDTO> getByStreet(String street) {
-
-        List<Address> addresses = repository.findByStreet(street);
-
-        if (addresses.isEmpty()) {
-            throw new RuntimeException("No addresses found with street: " + street);
-        }
-
-        return addresses.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return repository.findByStreet(street).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<AddressDTO> getByCity(String city) {
-
-        List<Address> addresses = repository.findByCity(city);
-
-        if (addresses.isEmpty()) {
-            throw new RuntimeException("No addresses found with city: " + city);
-        }
-
-        return addresses.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return repository.findByCity(city).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<AddressDTO> getByState(String state) {
-
-        List<Address> addresses = repository.findByState(state);
-
-        if (addresses.isEmpty()) {
-            throw new RuntimeException("No addresses found with state: " + state);
-        }
-
-        return addresses.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return repository.findByState(state).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<AddressDTO> getByZipCode(String zipCode) {
-
-        List<Address> addresses = repository.findByZipCode(zipCode);
-
-        if (addresses.isEmpty()) {
-            throw new RuntimeException("No addresses found with zip code: " + zipCode);
-        }
-
-        return addresses.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return repository.findByZipCode(zipCode).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override

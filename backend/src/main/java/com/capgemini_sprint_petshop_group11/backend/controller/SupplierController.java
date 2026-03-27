@@ -8,7 +8,6 @@ import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 
-
 @RestController
 @RequestMapping("/suppliers")
 @CrossOrigin("*")

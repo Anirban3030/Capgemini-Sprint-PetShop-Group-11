@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${dataTitle} + ' — Pet Shop API'">Results — Pet Shop API</title>
+    <link rel="stylesheet" th:href="@{/css/style.css?v=3}" />
+</head>
+<body>
+    <div class="topbar">
+        <a href="/" class="topbar-logo">
+            <span class="logo-icon">🐾</span>
+            <span>Pet Shop API</span>
+        </a>
+        <span class="topbar-badge" th:text="${memberName}">Results</span>
+    </div>
+
+    <div class="container">
+        <a th:href="${backUrl}" class="back-btn">&larr; Back</a>
+
+        <div class="data-display" th:if="${dataTitle != null}">
+            <h3 th:text="${dataTitle}">Data Results</h3>
+
+            <!-- List results -->
+            <table th:if="${dataList != null and !dataList.isEmpty()}">
+                <thead>
+                    <tr>
+                        <th th:each="key : ${dataList[0].keySet()}" th:text="${key}"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${dataList}">
+                        <td th:each="value : ${item.values()}" th:text="${value}"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p th:if="${dataList != null and dataList.isEmpty()}">No records found.</p>
+
+            <!-- Single record results -->
+            <table th:if="${singleData != null and !singleData.isEmpty()}">
+                <tbody>
+                    <tr th:each="entry : ${singleData}">
+                        <th th:text="${entry.key}" style="width: 200px;"></th>
+                        <td th:text="${entry.value}"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p th:if="${singleData != null and singleData.isEmpty()}">No record found.</p>
+        </div>
+    </div>
+</body>
+</html>

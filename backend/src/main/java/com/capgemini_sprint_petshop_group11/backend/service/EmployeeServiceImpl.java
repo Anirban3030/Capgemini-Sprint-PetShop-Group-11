@@ -95,98 +95,42 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public List<EmployeeDTO> getByFirstName(String firstName) {
-
-        List<Employee> employees = repository.findByFirstName(firstName);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with first name: " + firstName);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByFirstName(firstName).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<EmployeeDTO> getByLastName(String lastName) {
-
-        List<Employee> employees = repository.findByLastName(lastName);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with last name: " + lastName);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByLastName(lastName).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<EmployeeDTO> getByEmail(String email) {
-
-        List<Employee> employees = repository.findByEmail(email);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with email: " + email);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByEmail(email).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<EmployeeDTO> getByPhoneNumber(String phoneNumber) {
-
-        List<Employee> employees = repository.findByPhoneNumber(phoneNumber);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with phone number: " + phoneNumber);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByPhoneNumber(phoneNumber).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<EmployeeDTO> getByAddressStreet(String street) {
-
-        List<Employee> employees = repository.findByAddressStreet(street);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with street: " + street);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByAddressStreet(street).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<EmployeeDTO> getByAddressCity(String city) {
-
-        List<Employee> employees = repository.findByAddressCity(city);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with city: " + city);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByAddressCity(city).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<EmployeeDTO> getByAddressState(String state) {
-
-        List<Employee> employees = repository.findByAddressState(state);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with state: " + state);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByAddressState(state).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
     public List<EmployeeDTO> getByAddressZipCode(String zipCode) {
-
-        List<Employee> employees = repository.findByAddressZipCode(zipCode);
-
-        if (employees.isEmpty()) {
-            throw new RuntimeException("No employees found with zip code: " + zipCode);
-        }
-
-        return employees.stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findByAddressZipCode(zipCode).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
