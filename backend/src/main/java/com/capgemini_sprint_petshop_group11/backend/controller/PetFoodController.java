@@ -2,11 +2,13 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetFoodDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetFoodService;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
 
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
+
 
 @RestController
 @RequestMapping("/pet-food")
@@ -27,18 +29,18 @@ public class PetFoodController {
     }
 
     @PostMapping
-    public PetFoodDTO create(@Valid @RequestBody PetFoodDTO dto) {
+    public PetFoodDTO create(@RequestBody PetFoodDTO dto) {
         return service.create(dto);
     }
 
     @PutMapping("/{id}")
-    public PetFoodDTO update(@PathVariable Long id, @Valid @RequestBody PetFoodDTO dto) {
+    public PetFoodDTO update(@PathVariable Long id, @RequestBody PetFoodDTO dto) {
         return service.update(id, dto);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    @PatchMapping("/{id}")
+    public PetFoodDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+        return service.patch(id, fields);
     }
 
     @GetMapping("/search/name")
@@ -61,4 +63,12 @@ public class PetFoodController {
         return service.getByQuantity(quantity);
     }
 
+    @GetMapping("/page")
+    public Page<PetFoodDTO> getPaginated(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "foodId") String sortField,
+            @RequestParam(defaultValue = "asc") String sortDir) {
+        return service.getPaginated(page, size, sortField, sortDir);
+    }
 }
