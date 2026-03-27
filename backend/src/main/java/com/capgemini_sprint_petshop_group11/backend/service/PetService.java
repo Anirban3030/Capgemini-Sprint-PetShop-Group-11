@@ -8,7 +8,7 @@ import org.springframework.data.domain.Page;
 import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
-
+//comment
 public interface PetService {
     List<PetDTO> getAll();
     PetDTO getById(Long id);
