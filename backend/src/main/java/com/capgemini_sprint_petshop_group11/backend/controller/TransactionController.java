@@ -36,11 +36,6 @@ public class TransactionController {
         return service.update(id, dto);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
-    }
-
     private final CustomerService customerService;
 
     @GetMapping("/customer/{customerId}")
