@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 
-
 @RestController
 @RequestMapping("/pets")
 @CrossOrigin("*")
@@ -55,9 +54,8 @@ public class PetController {
     @GetMapping("/{id}/services")
     public java.util.Map<String, Object> getPetServices(@PathVariable Long id) {
         return java.util.Map.of(
-            "grooming", service.getPetGroomingServices(id),
-            "vaccinations", service.getPetVaccinations(id)
-        );
+                "grooming", service.getPetGroomingServices(id),
+                "vaccinations", service.getPetVaccinations(id));
     }
 
 }
