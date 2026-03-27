@@ -1,13 +1,25 @@
 package com.capgemini_sprint_petshop_group11.backend.controller;
 
-import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
-import com.capgemini_sprint_petshop_group11.backend.service.PetService;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
+import com.capgemini_sprint_petshop_group11.backend.service.PetService;
+
 import lombok.RequiredArgsConstructor;
+
 
 @RestController
 @RequestMapping("/pets")
@@ -37,9 +49,9 @@ public class PetController {
         return service.update(id, dto);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    @PatchMapping("/{id}")
+    public PetDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+        return service.patch(id, fields);
     }
 
     @GetMapping("/category/{name}")
@@ -47,17 +59,36 @@ public class PetController {
         return service.getPetsByCategory(name);
     }
 
+    @GetMapping("/search/breed")
+    public List<PetDTO> getPetsByBreed(@RequestParam String breed) {
+        return service.getPetsByBreed(breed);
+    }
+
+    @GetMapping("/search/age")
+    public List<PetDTO> getPetsByAge(@RequestParam Integer age) {
+        return service.getPetsByAge(age);
+    }
+
     @PatchMapping("/{id}/price")
-    public PetDTO updatePetPrice(@PathVariable Long id, @RequestBody java.util.Map<String, Double> payload) {
+    public PetDTO updatePetPrice(@PathVariable Long id, @RequestBody Map<String, Double> payload) {
         Double newPrice = payload.get("price");
         return service.updatePetPrice(id, newPrice);
     }
 
     @GetMapping("/{id}/services")
-    public java.util.Map<String, Object> getPetServices(@PathVariable Long id) {
+    public Map<String, Object> getPetServices(@PathVariable Long id) {
         return Map.of(
-                "grooming", service.getPetGroomingServices(id),
-                "vaccinations", service.getPetVaccinations(id));
+            "grooming", service.getPetGroomingServices(id),
+            "vaccinations", service.getPetVaccinations(id)
+        );
     }
 
+    @GetMapping("/page")
+    public Page<PetDTO> getPaginated(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "petId") String sortField,
+            @RequestParam(defaultValue = "asc") String sortDir) {
+        return service.getPaginated(page, size, sortField, sortDir);
+    }
 }
