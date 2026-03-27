@@ -5,8 +5,20 @@ import java.util.List;
 
 public interface GroomingServiceService {
     List<GroomingServiceDTO> getAll();
+
     GroomingServiceDTO getById(Long id);
+
     GroomingServiceDTO create(GroomingServiceDTO dto);
+
     GroomingServiceDTO update(Long id, GroomingServiceDTO dto);
-    void delete(Long id);
+
+    GroomingServiceDTO patch(Long id, Map<String, Object> fields);
+
+    List<GroomingServiceDTO> getByName(String name);
+
+    List<GroomingServiceDTO> getByPrice(Double price);
+
+    List<GroomingServiceDTO> getByAvailability(Boolean available);
+
+    Page<GroomingServiceDTO> getPaginated(int page, int size, String sortField, String sortDir);
 }
