@@ -1,5 +1,7 @@
 package com.capgemini_sprint_petshop_group11.backend.service;
 
+import com.capgemini_sprint_petshop_group11.backend.exception.ResourceNotFoundException;
+
 import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.GroomingService;
 import com.capgemini_sprint_petshop_group11.backend.repository.GroomingServiceRepository;
@@ -29,7 +31,7 @@ public class GroomingServiceServiceImpl implements GroomingServiceService {
     @Override
     public GroomingServiceDTO getById(Long id) {
         GroomingService entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("GroomingService not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("GroomingService not found with id: " + id));
         return mapToDTO(entity);
     }
 
@@ -43,7 +45,7 @@ public class GroomingServiceServiceImpl implements GroomingServiceService {
     @Override
     public GroomingServiceDTO update(Long id, GroomingServiceDTO dto) {
         GroomingService entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("GroomingService not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("GroomingService not found with id: " + id));
         BeanUtils.copyProperties(dto, entity, "serviceId");
         return mapToDTO(repository.save(entity));
     }
@@ -51,7 +53,7 @@ public class GroomingServiceServiceImpl implements GroomingServiceService {
     @Override
     public GroomingServiceDTO patch(Long id, Map<String, Object> fields) {
         GroomingService entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("GroomingService not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("GroomingService not found with id: " + id));
         fields.forEach((key, value) -> {
             switch (key) {
                 case "name":
@@ -88,8 +90,14 @@ public class GroomingServiceServiceImpl implements GroomingServiceService {
     }
 
     @Override
-    public Page<GroomingServiceDTO> getPaginated(int page, int size, String sortField, String sortDir) {
+    public Page<GroomingServiceDTO> getPaginated(int page, int size, String sortField, String sortDir,
+            String filterField, String filterOp, String filterValue) {
         Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortField).descending() : Sort.by(sortField).ascending();
+        if (filterField != null && !filterField.isBlank() && filterValue != null && !filterValue.isBlank()) {
+            org.springframework.data.jpa.domain.Specification<GroomingService> spec = new com.capgemini_sprint_petshop_group11.backend.repository.GenericSpecification<GroomingService>(
+                    filterField, filterOp, filterValue);
+            return repository.findAll(spec, PageRequest.of(page, size, sort)).map(this::mapToDTO);
+        }
         return repository.findAll(PageRequest.of(page, size, sort)).map(this::mapToDTO);
     }
 

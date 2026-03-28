@@ -1,12 +1,25 @@
 package com.capgemini_sprint_petshop_group11.backend.controller;
 
-import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
-import com.capgemini_sprint_petshop_group11.backend.service.GroomingServiceService;
-import org.springframework.data.domain.Page;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
+import com.capgemini_sprint_petshop_group11.backend.service.GroomingServiceService;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -18,51 +31,55 @@ public class GroomingServiceController {
     private final GroomingServiceService service;
 
     @GetMapping
-    public List<GroomingServiceDTO> getAll() {
-        return service.getAll();
+    public ResponseEntity<List<GroomingServiceDTO>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public GroomingServiceDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<GroomingServiceDTO> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
-    public GroomingServiceDTO create(@RequestBody GroomingServiceDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<GroomingServiceDTO> create(@RequestBody GroomingServiceDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public GroomingServiceDTO update(@PathVariable Long id, @RequestBody GroomingServiceDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<GroomingServiceDTO> update(@PathVariable Long id, @RequestBody GroomingServiceDTO dto) {
+        return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public GroomingServiceDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
-        return service.patch(id, fields);
+    public ResponseEntity<GroomingServiceDTO> patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+        return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/search/name")
-    public List<GroomingServiceDTO> getByName(@RequestParam String name) {
-        return service.getByName(name);
+    public ResponseEntity<List<GroomingServiceDTO>> getByName(@RequestParam String name) {
+        return ResponseEntity.ok(service.getByName(name));
     }
 
     @GetMapping("/search/price")
-    public List<GroomingServiceDTO> getByPrice(@RequestParam Double price) {
-        return service.getByPrice(price);
+    public ResponseEntity<List<GroomingServiceDTO>> getByPrice(@RequestParam Double price) {
+        return ResponseEntity.ok(service.getByPrice(price));
     }
 
     @GetMapping("/search/availability")
-    public List<GroomingServiceDTO> getByAvailability(@RequestParam Boolean available) {
-        return service.getByAvailability(available);
+    public ResponseEntity<List<GroomingServiceDTO>> getByAvailability(@RequestParam Boolean available) {
+        return ResponseEntity.ok(service.getByAvailability(available));
     }
 
     @GetMapping("/page")
-    public Page<GroomingServiceDTO> getPaginated(
+    public ResponseEntity<Page<GroomingServiceDTO>> getPaginated(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "serviceId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+            @RequestParam(defaultValue = "asc") String sortDir,
+            @RequestParam(required = false) String filterField,
+            @RequestParam(required = false, defaultValue = "eq") String filterOp,
+            @RequestParam(required = false) String filterValue) {
+        return ResponseEntity
+                .ok(service.getPaginated(page, size, sortField, sortDir, filterField, filterOp, filterValue));
     }
 }
