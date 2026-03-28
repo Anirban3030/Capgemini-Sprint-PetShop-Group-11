@@ -2,15 +2,21 @@
 .idea/
 .vscode/
 *.iml
-*.iws
-*.ipr
 
-# OS Files
+# OS
 .DS_Store
 Thumbs.db
 
-# Environment & Secrets
+# Maven / Build
+target/
+*/target/
+
+# Compiled
+*.class
+
+# Logs
+*.log
+
+# Env / Config
 *.env
-application-local.properties
-application-prod.properties
-application-secret.properties
+application-*.properties
