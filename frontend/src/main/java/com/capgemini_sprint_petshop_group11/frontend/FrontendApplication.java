@@ -1,4 +1,4 @@
-package com.petshop.frontend;
+package com.capgemini_sprint_petshop_group11.frontend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

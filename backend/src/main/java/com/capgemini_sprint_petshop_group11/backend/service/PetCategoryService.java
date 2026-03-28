@@ -18,5 +18,6 @@ public interface PetCategoryService {
 
     PetCategoryDTO patch(Long id, Map<String, Object> fields);
 
-    Page<PetCategoryDTO> getPaginated(int page, int size, String sortField, String sortDir);
+    Page<PetCategoryDTO> getPaginated(int page, int size, String sortField, String sortDir,
+                                       String filterField, String filterOp, String filterValue);
 }

@@ -3,6 +3,8 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.VaccinationService;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,8 +31,8 @@ public class VaccinationController {
     }
 
     @PostMapping
-    public VaccinationDTO create(@RequestBody VaccinationDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<VaccinationDTO> create(@RequestBody VaccinationDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")

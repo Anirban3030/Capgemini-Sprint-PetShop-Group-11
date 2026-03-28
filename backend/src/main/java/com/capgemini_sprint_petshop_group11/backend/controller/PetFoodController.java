@@ -3,6 +3,8 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 import com.capgemini_sprint_petshop_group11.backend.dto.PetFoodDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetFoodService;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,8 +31,8 @@ public class PetFoodController {
     }
 
     @PostMapping
-    public PetFoodDTO create(@RequestBody PetFoodDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<PetFoodDTO> create(@RequestBody PetFoodDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")

@@ -6,6 +6,8 @@ import com.capgemini_sprint_petshop_group11.backend.service.AddressService;
 import jakarta.validation.Valid;
 
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,8 +33,8 @@ public class AddressController {
     }
 
     @PostMapping
-    public AddressDTO create(@Valid @RequestBody AddressDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<AddressDTO> create(@Valid @RequestBody AddressDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
