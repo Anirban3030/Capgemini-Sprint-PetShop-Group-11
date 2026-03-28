@@ -28,10 +28,15 @@
             <h3>📋 View Data</h3>
             <div class="btn-row">
                 <a href="/member1/pets" class="btn">Get All Pets</a>
+                <a href="/member1/categories" class="btn">Get All Categories</a>
             </div>
             <form class="inline-form" action="/member1/pets/" method="get" onsubmit="this.action='/member1/pets/' + this.petId.value; return true;">
                 <input type="number" name="petId" placeholder="Pet ID" required />
                 <button type="submit" class="btn">Get Pet by ID</button>
+            </form>
+            <form class="inline-form" action="/member1/categories/" method="get" onsubmit="this.action='/member1/categories/' + this.catId.value; return true;">
+                <input type="number" name="catId" placeholder="Category ID" required />
+                <button type="submit" class="btn">Get Category by ID</button>
             </form>
             <form class="inline-form" action="/member1/pets/category/" method="get" onsubmit="this.action='/member1/pets/category/' + this.catName.value; return true;">
                 <input type="text" name="catName" placeholder="Category Name" required />
@@ -82,6 +87,28 @@
                 <button type="submit" class="btn btn-warning">Update Pet</button>
             </form>
         </div>
+
+        <!-- Add Category -->
+        <div class="section">
+            <h3>➕ Add Category</h3>
+            <form action="/member1/categories/add" method="post" class="form-grid">
+                <input type="text" name="name" placeholder="Category Name" required />
+                <input type="text" name="description" placeholder="Description" />
+                <button type="submit" class="btn btn-success">Add Category</button>
+            </form>
+        </div>
+
+        <!-- Edit Category -->
+        <div class="section">
+            <h3>✏️ Edit Category</h3>
+            <form action="/member1/categories/update" method="post" class="form-grid">
+                <input type="number" name="id" placeholder="Category ID to Edit" required />
+                <input type="text" name="name" placeholder="Category Name" />
+                <input type="text" name="description" placeholder="Description" />
+                <button type="submit" class="btn btn-warning">Update Category</button>
+            </form>
+        </div>
     </div>
 </body>
 </html>
+

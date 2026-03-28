@@ -157,7 +157,58 @@ public class HomeController {
         return "redirect:/member1";
     }
 
-    // ==================== Member 2 ====================
+    @GetMapping("/member1/categories")
+    public String getAllCategories(Model model) {
+        try {
+            model.addAttribute("dataTitle", "All Categories");
+            model.addAttribute("dataList", apiService.getAllCategories());
+        } catch (Exception e) {
+            model.addAttribute("dataTitle", "Error");
+            model.addAttribute("errorMessage", "Failed to fetch categories: " + e.getMessage());
+        }
+        model.addAttribute("backUrl", "/member1");
+        model.addAttribute("memberName", "Member 1");
+        return "results";
+    }
+
+    @GetMapping("/member1/categories/{id}")
+    public String getCategoryById(@PathVariable("id") Long id, Model model) {
+        try {
+            model.addAttribute("dataTitle", "Category Details");
+            model.addAttribute("singleData", apiService.getCategoryById(id));
+        } catch (Exception e) {
+            model.addAttribute("dataTitle", "Error");
+            model.addAttribute("errorMessage", "Category not found with ID: " + id);
+        }
+        model.addAttribute("backUrl", "/member1");
+        model.addAttribute("memberName", "Member 1");
+        return "results";
+    }
+
+    @PostMapping("/member1/categories/add")
+    public String addCategory(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
+        try {
+            apiService.addCategory(payload);
+            ra.addFlashAttribute("successMsg", "Category added successfully");
+        } catch (Exception e) {
+            ra.addFlashAttribute("errorMsg", "Failed to add category: " + e.getMessage());
+        }
+        return "redirect:/member1";
+    }
+
+    @PostMapping("/member1/categories/update")
+    public String updateCategory(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
+        try {
+            Long id = Long.parseLong(payload.remove("id").toString());
+            apiService.updateCategory(id, payload);
+            ra.addFlashAttribute("successMsg", "Category updated successfully");
+        } catch (Exception e) {
+            ra.addFlashAttribute("errorMsg", "Failed to update category: " + e.getMessage());
+        }
+        return "redirect:/member1";
+    }
+
+
     @GetMapping("/member2")
     public String member2(Model model) {
         return "member2";

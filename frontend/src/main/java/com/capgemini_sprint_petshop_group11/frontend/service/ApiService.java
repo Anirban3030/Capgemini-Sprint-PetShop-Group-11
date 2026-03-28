@@ -1,11 +1,11 @@
 package com.capgemini_sprint_petshop_group11.frontend.service;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-
-import java.util.List;
-import java.util.Map;
 
 @Service
 public class ApiService {
@@ -33,6 +33,12 @@ public class ApiService {
     }
     public void addPet(Map<String, Object> payload) {
         restTemplate.postForObject(BASE_URL + "/pets", payload, Map.class);
+    }
+    public List<?> getAllCategories() {
+        return restTemplate.getForObject(BASE_URL + "/categories", List.class);
+    }
+    public Map<?, ?> getCategoryById(Long id) {
+        return restTemplate.getForObject(BASE_URL + "/categories/" + id, Map.class);
     }
 
     // -- Member 2 --
