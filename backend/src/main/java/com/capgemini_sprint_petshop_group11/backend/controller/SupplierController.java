@@ -3,6 +3,8 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 import com.capgemini_sprint_petshop_group11.backend.dto.SupplierDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.SupplierService;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,56 +20,60 @@ public class SupplierController {
     private final SupplierService service;
 
     @GetMapping
-    public List<SupplierDTO> getAll() {
-        return service.getAll();
+    public ResponseEntity<List<SupplierDTO>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public SupplierDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<SupplierDTO> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
-    public SupplierDTO create(@RequestBody SupplierDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<SupplierDTO> create(@RequestBody SupplierDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public SupplierDTO update(@PathVariable Long id, @RequestBody SupplierDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<SupplierDTO> update(@PathVariable Long id, @RequestBody SupplierDTO dto) {
+        return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public SupplierDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
-        return service.patch(id, fields);
+    public ResponseEntity<SupplierDTO> patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+        return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/search/name")
-    public List<SupplierDTO> getByName(@RequestParam String name) {
-        return service.getByName(name);
+    public ResponseEntity<List<SupplierDTO>> getByName(@RequestParam String name) {
+        return ResponseEntity.ok(service.getByName(name));
     }
 
     @GetMapping("/search/contactPerson")
-    public List<SupplierDTO> getByContactPerson(@RequestParam String contactPerson) {
-        return service.getByContactPerson(contactPerson);
+    public ResponseEntity<List<SupplierDTO>> getByContactPerson(@RequestParam String contactPerson) {
+        return ResponseEntity.ok(service.getByContactPerson(contactPerson));
     }
 
     @GetMapping("/search/phone")
-    public List<SupplierDTO> getByPhoneNumber(@RequestParam String phone) {
-        return service.getByPhoneNumber(phone);
+    public ResponseEntity<List<SupplierDTO>> getByPhoneNumber(@RequestParam String phone) {
+        return ResponseEntity.ok(service.getByPhoneNumber(phone));
     }
 
     @GetMapping("/search/email")
-    public List<SupplierDTO> getByEmail(@RequestParam String email) {
-        return service.getByEmail(email);
+    public ResponseEntity<List<SupplierDTO>> getByEmail(@RequestParam String email) {
+        return ResponseEntity.ok(service.getByEmail(email));
     }
 
     @GetMapping("/page")
-    public Page<SupplierDTO> getPaginated(
+    public ResponseEntity<Page<SupplierDTO>> getPaginated(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "supplierId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+            @RequestParam(defaultValue = "asc") String sortDir,
+            @RequestParam(required = false) String filterField,
+            @RequestParam(required = false, defaultValue = "eq") String filterOp,
+            @RequestParam(required = false) String filterValue) {
+        return ResponseEntity
+                .ok(service.getPaginated(page, size, sortField, sortDir, filterField, filterOp, filterValue));
     }
 }
