@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
 import lombok.RequiredArgsConstructor;
 
@@ -39,8 +41,8 @@ public class PetController {
     }
 
     @PostMapping
-    public PetDTO create(@RequestBody PetDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<PetDTO> create(@RequestBody PetDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")

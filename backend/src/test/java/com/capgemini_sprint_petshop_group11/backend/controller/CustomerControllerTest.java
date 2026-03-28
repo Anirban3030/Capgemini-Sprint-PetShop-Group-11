@@ -1,6 +1,5 @@
-package com.capgemini_sprint_petshop_group11.backend;
+package com.capgemini_sprint_petshop_group11.backend.controller;
 
-import com.capgemini_sprint_petshop_group11.backend.controller.CustomerController;
 import com.capgemini_sprint_petshop_group11.backend.dto.CustomerDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.CustomerService;
 import org.junit.jupiter.api.BeforeEach;
@@ -45,7 +44,7 @@ public class CustomerControllerTest {
     void getAll() throws Exception {
         when(service.getAll()).thenReturn(List.of(sample()));
         mockMvc.perform(get("/customers")).andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].firstName").value("Alice"));
+            .andExpect(jsonPath("$[0].firstName").value("Alice"));
     }
 
     @Test
@@ -58,31 +57,31 @@ public class CustomerControllerTest {
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
         mockMvc.perform(post("/customers").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"firstName\":\"Alice\",\"lastName\":\"Smith\",\"email\":\"alice@test.com\"}"))
-                .andExpect(status().isCreated());
+            .content("{\"firstName\":\"Alice\",\"lastName\":\"Smith\",\"email\":\"alice@test.com\"}"))
+            .andExpect(status().isCreated());
     }
 
     @Test
     void update() throws Exception {
         when(service.update(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(put("/customers/1").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"firstName\":\"Alice\",\"lastName\":\"Smith\",\"email\":\"alice@test.com\"}"))
-                .andExpect(status().isOk());
+            .content("{\"firstName\":\"Alice\",\"lastName\":\"Smith\",\"email\":\"alice@test.com\"}"))
+            .andExpect(status().isOk());
     }
 
     @Test
     void patchCustomer() throws Exception {
         when(service.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/customers/1").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"firstName\":\"Bob\"}"))
-                .andExpect(status().isOk());
+            .content("{\"firstName\":\"Bob\"}"))
+            .andExpect(status().isOk());
     }
 
     @Test
     void searchFirstName() throws Exception {
         when(service.getByFirstName("Alice")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/customers/search/firstName").param("name", "Alice"))
-                .andExpect(status().isOk());
+            .andExpect(status().isOk());
     }
 }
 
