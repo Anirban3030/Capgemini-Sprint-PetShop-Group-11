@@ -6,12 +6,14 @@
   <component name="ChangeListManager">
     <list default="true" id="5e78309a-a27c-4dfb-b908-4dc09db8e0cb" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/PetFoodController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/PetFoodController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/VaccinationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/controller/VaccinationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/repository/VaccinationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/repository/VaccinationRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/PetFoodService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/PetFoodService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/PetFoodServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/PetFoodServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/VaccinationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/capgemini_sprint_petshop_group11/backend/service/VaccinationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/main/resources/templates/results.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main/resources/templates/results.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/target/classes/com/capgemini_sprint_petshop_group11/frontend/FrontendApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/target/classes/com/capgemini_sprint_petshop_group11/frontend/FrontendApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/target/classes/com/capgemini_sprint_petshop_group11/frontend/controller/HomeController.class" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/target/classes/com/capgemini_sprint_petshop_group11/frontend/controller/HomeController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/target/classes/com/capgemini_sprint_petshop_group11/frontend/service/ApiService.class" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/target/classes/com/capgemini_sprint_petshop_group11/frontend/service/ApiService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/target/classes/templates/results.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/target/classes/templates/results.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,6 +37,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Anirban3030"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Anirban3030/Capgemini-Sprint-PetShop-Group-11.git",
+    "accountId": "990e7dfc-f989-4712-8e7a-9a707214e0e5"
+  }
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -59,6 +73,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Spring Boot.BackendApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "dart.analysis.tool.window.visible": "false",
     "git-widget-placeholder": "main",
@@ -119,6 +134,7 @@
       <workItem from="1774477841386" duration="103000" />
       <workItem from="1774478068379" duration="3930000" />
       <workItem from="1774594936284" duration="457000" />
+      <workItem from="1774769427287" duration="4954000" />
     </task>
     <servers />
   </component>
