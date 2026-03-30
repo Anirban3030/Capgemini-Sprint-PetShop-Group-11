@@ -713,3 +713,130 @@ pre {
     line-height: 1.5;
     border: 1px solid rgba(0,0,0,.1);
 }
+
+/* ===== Member Hero Card ===== */
+.member-hero {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.member-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #4990e2);
+}
+
+.member-hero-photo {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(137,191,4,.15), var(--shadow-md);
+}
+
+.member-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-hero-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 8px 0;
+    letter-spacing: -.02em;
+}
+
+.member-hero-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.superset-badge {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 600;
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+    letter-spacing: .04em;
+}
+
+.entity-badge {
+    background: var(--get-bg);
+    color: var(--get-text);
+    border: 1px solid var(--get-border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 600;
+}
+
+.member-hero-bio {
+    font-size: .84rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ===== Superset ID on index page ===== */
+.member-superset {
+    font-size: .72rem;
+    color: var(--text-secondary);
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+    margin-top: 2px;
+    opacity: .8;
+}
+
+/* ===== Button Endpoint Label ===== */
+.btn {
+    flex-direction: column;
+    gap: 1px;
+}
+
+.btn-endpoint {
+    display: block;
+    font-size: .62rem;
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+    font-weight: 400;
+    opacity: .82;
+    letter-spacing: .01em;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* ===== Responsive Hero ===== */
+@media (max-width: 600px) {
+    .member-hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px 16px;
+    }
+    .member-hero-badges {
+        justify-content: center;
+    }
+}
