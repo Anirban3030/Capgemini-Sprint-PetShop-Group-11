@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.SupplierController;
 import com.capgemini_sprint_petshop_group11.backend.dto.SupplierDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.SupplierService;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,8 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class SupplierControllerTest {
 
     private MockMvc mockMvc;
-    @Mock private SupplierService service;
-    @InjectMocks private SupplierController controller;
+    @Mock
+    private SupplierService service;
+    @InjectMocks
+    private SupplierController controller;
 
     @BeforeEach
     void setUp() {
@@ -56,30 +59,29 @@ public class SupplierControllerTest {
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
         mockMvc.perform(post("/suppliers").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Pet Supplies Inc\",\"contactPerson\":\"Bob\",\"email\":\"bob@petsupplies.com\"}"))
-            .andExpect(status().isCreated());
+                .content("{\"name\":\"Pet Supplies Inc\",\"contactPerson\":\"Bob\",\"email\":\"bob@petsupplies.com\"}"))
+                .andExpect(status().isCreated());
     }
 
     @Test
     void patchSupplier() throws Exception {
         when(service.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/suppliers/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"New Name\"}"))
-            .andExpect(status().isOk());
+                .content("{\"name\":\"New Name\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchName() throws Exception {
         when(service.getByName("Pet Supplies Inc")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/suppliers/search/name").param("name", "Pet Supplies Inc"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchEmail() throws Exception {
         when(service.getByEmail("bob@petsupplies.com")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/suppliers/search/email").param("email", "bob@petsupplies.com"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 }
-

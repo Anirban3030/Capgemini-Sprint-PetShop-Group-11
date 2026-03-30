@@ -1,90 +1,92 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pet Shop API Explorer</title>
-    <link rel="stylesheet" th:href="@{/css/style.css?v=5}" />
-  </head>
 
-  <body>
-    <!-- Top Bar -->
-    <div class="topbar">
-      <a href="/" class="topbar-logo">
-        <span class="logo-icon">🐾</span>
-        <span>Pet Shop API</span>
-      </a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Shop API Explorer</title>
+  <link rel="stylesheet" th:href="@{/css/style.css?v=5}" />
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <a href="/" class="topbar-logo">
+      <span class="logo-icon">🐾</span>
+      <span>Pet Shop API</span>
+    </a>
+  </div>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Pet Shop API Explorer</h1>
+      <p class="subtitle">
+        Select a team member to explore their API endpoints
+      </p>
     </div>
 
-    <div class="container">
-      <div class="page-header">
-        <h1>Pet Shop API Explorer</h1>
-        <p class="subtitle">
-          Select a team member to explore their API endpoints
-        </p>
+    <div class="member-list">
+      <div class="member-row" onclick="location.href = '/member1'">
+        <div class="member-icon">
+          <img src="/images/member_1.png" alt="Roshmita Choudhury" />
+        </div>
+        <div class="member-info">
+          <div class="member-title">Roshmita Choudhury</div>
+          <div class="member-desc">Pets &amp; Categories</div>
+          <div class="member-superset">ID:#7054779</div>
+        </div>
+        <div class="member-arrow">→</div>
       </div>
 
-      <div class="member-list">
-        <div class="member-row" onclick="location.href = '/member1'">
-          <div class="member-icon">
-            <img src="/images/member_1.png" alt="Roshmita Choudhury" />
-          </div>
-          <div class="member-info">
-            <div class="member-title">Roshmita Choudhury</div>
-            <div class="member-desc">Pets &amp; Categories</div>
-            <div class="member-superset">ID: 7054779</div>
-          </div>
-          <div class="member-arrow">→</div>
+      <div class="member-row" onclick="location.href = '/member2'">
+        <div class="member-icon">
+          <img src="/images/member_2.png" alt="Anirban Rout" />
         </div>
+        <div class="member-info">
+          <div class="member-title">Anirban Rout</div>
+          <div class="member-desc">Addresses &amp; Employees</div>
+          <div class="member-superset">ID:#6379846</div>
+        </div>
+        <div class="member-arrow">→</div>
+      </div>
 
-        <div class="member-row" onclick="location.href = '/member2'">
-          <div class="member-icon">
-            <img src="/images/member_2.png" alt="Anirban Rout" />
-          </div>
-          <div class="member-info">
-            <div class="member-title">Anirban Rout</div>
-            <div class="member-desc">Addresses &amp; Employees</div>
-            <div class="member-superset">ID: 6379846</div>
-          </div>
-          <div class="member-arrow">→</div>
+      <div class="member-row" onclick="location.href = '/member3'">
+        <div class="member-icon">
+          <img src="/images/member_3.png" alt="Sneha Ghosh" />
         </div>
+        <div class="member-info">
+          <div class="member-title">Sneha Ghosh</div>
+          <div class="member-desc">Customers &amp; Transactions</div>
+          <div class="member-superset">ID:#5664478</div>
+        </div>
+        <div class="member-arrow">→</div>
+      </div>
 
-        <div class="member-row" onclick="location.href = '/member3'">
-          <div class="member-icon">
-            <img src="/images/member_3.png" alt="Sneha Ghosh" />
-          </div>
-          <div class="member-info">
-            <div class="member-title">Sneha Ghosh</div>
-            <div class="member-desc">Customers &amp; Transactions</div>
-            <div class="member-superset">ID: 5664478</div>
-          </div>
-          <div class="member-arrow">→</div>
+      <div class="member-row" onclick="location.href = '/member4'">
+        <div class="member-icon">
+          <img src="/images/member_4.png" alt="Anirban Mondal" />
         </div>
+        <div class="member-info">
+          <div class="member-title">Anirban Mondal</div>
+          <div class="member-desc">Vaccinations &amp; Pet Food</div>
+          <div class="member-superset">ID:#6387900</div>
+        </div>
+        <div class="member-arrow">→</div>
+      </div>
 
-        <div class="member-row" onclick="location.href = '/member4'">
-          <div class="member-icon">
-            <img src="/images/member_4.png" alt="Anirban Mondal" />
-          </div>
-          <div class="member-info">
-            <div class="member-title">Anirban Mondal</div>
-            <div class="member-desc">Vaccinations &amp; Pet Food</div>
-            <div class="member-superset">ID: 6387900</div>
-          </div>
-          <div class="member-arrow">→</div>
+      <div class="member-row" onclick="location.href = '/member5'">
+        <div class="member-icon">
+          <img src="/images/member_5.png" alt="Alex Wheeler" />
         </div>
-
-        <div class="member-row" onclick="location.href = '/member5'">
-          <div class="member-icon">
-            <img src="/images/member_5.png" alt="Alex Wheeler" />
-          </div>
-          <div class="member-info">
-            <div class="member-title">Alex Wheeler</div>
-            <div class="member-desc">Grooming Services &amp; Suppliers</div>
-            <div class="member-superset">ID: 7050266</div>
-          </div>
-          <div class="member-arrow">→</div>
+        <div class="member-info">
+          <div class="member-title">Alex Wheeler</div>
+          <div class="member-desc">Grooming Services &amp; Suppliers</div>
+          <div class="member-superset">ID:#7050266</div>
         </div>
+        <div class="member-arrow">→</div>
       </div>
     </div>
-  </body>
+  </div>
+</body>
+
 </html>

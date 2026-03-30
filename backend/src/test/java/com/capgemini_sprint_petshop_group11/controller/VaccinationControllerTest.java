@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.VaccinationController;
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.VaccinationService;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,8 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class VaccinationControllerTest {
 
     private MockMvc mockMvc;
-    @Mock private VaccinationService service;
-    @InjectMocks private VaccinationController controller;
+    @Mock
+    private VaccinationService service;
+    @InjectMocks
+    private VaccinationController controller;
 
     @BeforeEach
     void setUp() {
@@ -49,30 +52,29 @@ public class VaccinationControllerTest {
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
         mockMvc.perform(post("/vaccinations").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Rabies\",\"available\":true}"))
-            .andExpect(status().isCreated());
+                .content("{\"name\":\"Rabies\",\"available\":true}"))
+                .andExpect(status().isCreated());
     }
 
     @Test
     void patchVaccination() throws Exception {
         when(service.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/vaccinations/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Parvovirus\"}"))
-            .andExpect(status().isOk());
+                .content("{\"name\":\"Parvovirus\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchName() throws Exception {
         when(service.getByName("Rabies")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/vaccinations/search/name").param("name", "Rabies"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchAvailability() throws Exception {
         when(service.getByAvailability(true)).thenReturn(List.of(sample()));
         mockMvc.perform(get("/vaccinations/search/availability").param("available", "true"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 }
-

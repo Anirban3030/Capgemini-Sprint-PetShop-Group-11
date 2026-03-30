@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.PetController;
 import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetService;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,8 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class PetControllerTest {
 
     private MockMvc mockMvc;
-    @Mock private PetService petService;
-    @InjectMocks private PetController petController;
+    @Mock
+    private PetService petService;
+    @InjectMocks
+    private PetController petController;
 
     @BeforeEach
     void setUp() {
@@ -45,52 +48,51 @@ public class PetControllerTest {
     void getAll() throws Exception {
         when(petService.getAll()).thenReturn(List.of(sample()));
         mockMvc.perform(get("/pets")).andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].name").value("Buddy"));
+                .andExpect(jsonPath("$[0].name").value("Buddy"));
     }
 
     @Test
     void getById() throws Exception {
         when(petService.getById(1L)).thenReturn(sample());
         mockMvc.perform(get("/pets/1")).andExpect(status().isOk())
-            .andExpect(jsonPath("$.name").value("Buddy"));
+                .andExpect(jsonPath("$.name").value("Buddy"));
     }
 
     @Test
     void create() throws Exception {
         when(petService.create(any())).thenReturn(sample());
         mockMvc.perform(post("/pets").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Buddy\",\"breed\":\"Labrador\",\"age\":3,\"price\":500}"))
-            .andExpect(status().isCreated());
+                .content("{\"name\":\"Buddy\",\"breed\":\"Labrador\",\"age\":3,\"price\":500}"))
+                .andExpect(status().isCreated());
     }
 
     @Test
     void update() throws Exception {
         when(petService.update(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(put("/pets/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Buddy\",\"breed\":\"Labrador\",\"age\":3,\"price\":500}"))
-            .andExpect(status().isOk());
+                .content("{\"name\":\"Buddy\",\"breed\":\"Labrador\",\"age\":3,\"price\":500}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void patchPet() throws Exception {
         when(petService.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/pets/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Max\"}"))
-            .andExpect(status().isOk());
+                .content("{\"name\":\"Max\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchByBreed() throws Exception {
         when(petService.getPetsByBreed("Labrador")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/pets/search/breed").param("breed", "Labrador"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchByAge() throws Exception {
         when(petService.getPetsByAge(3)).thenReturn(List.of(sample()));
         mockMvc.perform(get("/pets/search/age").param("age", "3"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 }
-

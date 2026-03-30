@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.EmployeeController;
 import com.capgemini_sprint_petshop_group11.backend.dto.EmployeeDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.EmployeeService;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,8 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class EmployeeControllerTest {
 
     private MockMvc mockMvc;
-    @Mock private EmployeeService service;
-    @InjectMocks private EmployeeController controller;
+    @Mock
+    private EmployeeService service;
+    @InjectMocks
+    private EmployeeController controller;
 
     @BeforeEach
     void setUp() {
@@ -44,7 +47,7 @@ public class EmployeeControllerTest {
     void getAll() throws Exception {
         when(service.getAll()).thenReturn(List.of(sample()));
         mockMvc.perform(get("/employees")).andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].firstName").value("John"));
+                .andExpect(jsonPath("$[0].firstName").value("John"));
     }
 
     @Test
@@ -57,45 +60,44 @@ public class EmployeeControllerTest {
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
         mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"john@test.com\"}"))
-            .andExpect(status().isCreated());
+                .content("{\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"john@test.com\"}"))
+                .andExpect(status().isCreated());
     }
 
     @Test
     void update() throws Exception {
         when(service.update(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(put("/employees/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"john@test.com\"}"))
-            .andExpect(status().isOk());
+                .content("{\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"john@test.com\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void patchEmployee() throws Exception {
         when(service.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/employees/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"firstName\":\"Jane\"}"))
-            .andExpect(status().isOk());
+                .content("{\"firstName\":\"Jane\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchFirstName() throws Exception {
         when(service.getByFirstName("John")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/employees/search/firstName").param("name", "John"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchLastName() throws Exception {
         when(service.getByLastName("Doe")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/employees/search/lastName").param("name", "Doe"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchEmail() throws Exception {
         when(service.getByEmail("john@test.com")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/employees/search/email").param("email", "john@test.com"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 }
-

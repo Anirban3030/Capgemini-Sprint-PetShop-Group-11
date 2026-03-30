@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.TransactionController;
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.TransactionService;
 import com.capgemini_sprint_petshop_group11.backend.service.CustomerService;
@@ -24,9 +25,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class TransactionControllerTest {
 
     private MockMvc mockMvc;
-    @Mock private TransactionService transactionService;
-    @Mock private CustomerService customerService;
-    @InjectMocks private TransactionController controller;
+    @Mock
+    private TransactionService transactionService;
+    @Mock
+    private CustomerService customerService;
+    @InjectMocks
+    private TransactionController controller;
 
     @BeforeEach
     void setUp() {
@@ -58,23 +62,23 @@ public class TransactionControllerTest {
     void create() throws Exception {
         when(transactionService.create(any())).thenReturn(sample());
         mockMvc.perform(post("/transactions").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"customerId\":1,\"petId\":1,\"transactionStatus\":\"COMPLETED\"}"))
-            .andExpect(status().isCreated());
+                .content("{\"customerId\":1,\"petId\":1,\"transactionStatus\":\"COMPLETED\"}"))
+                .andExpect(status().isCreated());
     }
 
     @Test
     void patchTransaction() throws Exception {
         when(transactionService.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/transactions/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"transactionStatus\":\"CANCELLED\"}"))
-            .andExpect(status().isOk());
+                .content("{\"transactionStatus\":\"CANCELLED\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchByStatus() throws Exception {
         when(transactionService.getByStatus("COMPLETED")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/transactions/search/status").param("status", "COMPLETED"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -83,7 +87,7 @@ public class TransactionControllerTest {
         result.put("productName", "Buddy");
         when(transactionService.getCustomersByProductName("Buddy")).thenReturn(List.of(result));
         mockMvc.perform(get("/transactions/search/by-product").param("name", "Buddy"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -92,7 +96,6 @@ public class TransactionControllerTest {
         result.put("customerName", "Alice");
         when(transactionService.getProductsByCustomerName("Alice")).thenReturn(List.of(result));
         mockMvc.perform(get("/transactions/search/by-customer").param("name", "Alice"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 }
-
