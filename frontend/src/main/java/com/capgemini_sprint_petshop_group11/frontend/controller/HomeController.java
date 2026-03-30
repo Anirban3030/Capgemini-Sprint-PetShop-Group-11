@@ -50,6 +50,11 @@ public class HomeController {
         model.addAttribute("paginationUrl", paginationUrl);
     }
 
+    // Helper: strip blank/empty values from form payload to avoid overwriting existing data with nulls
+    private void stripBlankValues(Map<String, Object> payload) {
+        payload.entrySet().removeIf(e -> e.getValue() == null || e.getValue().toString().isBlank());
+    }
+
     // ==================== Member 1 ====================
     @GetMapping("/member1")
     public String member1(Model model) {
@@ -137,6 +142,7 @@ public class HomeController {
     @PostMapping("/member1/pets/add")
     public String addPet(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
         try {
+            stripBlankValues(payload);
             apiService.addPet(payload);
             ra.addFlashAttribute("successMsg", "Pet added successfully");
         } catch (Exception e) {
@@ -149,6 +155,7 @@ public class HomeController {
     public String updatePet(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
         try {
             Long id = Long.parseLong(payload.remove("id").toString());
+            stripBlankValues(payload);
             apiService.updatePet(id, payload);
             ra.addFlashAttribute("successMsg", "Pet updated successfully");
         } catch (Exception e) {
@@ -188,6 +195,7 @@ public class HomeController {
     @PostMapping("/member1/categories/add")
     public String addCategory(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
         try {
+            stripBlankValues(payload);
             apiService.addCategory(payload);
             ra.addFlashAttribute("successMsg", "Category added successfully");
         } catch (Exception e) {
@@ -200,6 +208,7 @@ public class HomeController {
     public String updateCategory(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
         try {
             Long id = Long.parseLong(payload.remove("id").toString());
+            stripBlankValues(payload);
             apiService.updateCategory(id, payload);
             ra.addFlashAttribute("successMsg", "Category updated successfully");
         } catch (Exception e) {
@@ -372,28 +381,28 @@ public class HomeController {
 
     @PostMapping("/member2/employees/add")
     public String addEmployee(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { apiService.addEmployee(payload); ra.addFlashAttribute("successMsg", "Employee added successfully"); }
+        try { stripBlankValues(payload); apiService.addEmployee(payload); ra.addFlashAttribute("successMsg", "Employee added successfully"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member2";
     }
 
     @PostMapping("/member2/employees/update")
     public String updateEmployee(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { Long id = Long.parseLong(payload.remove("id").toString()); apiService.updateEmployee(id, payload); ra.addFlashAttribute("successMsg", "Employee updated"); }
+        try { Long id = Long.parseLong(payload.remove("id").toString()); stripBlankValues(payload); apiService.updateEmployee(id, payload); ra.addFlashAttribute("successMsg", "Employee updated"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member2";
     }
 
     @PostMapping("/member2/addresses/add")
     public String addAddress(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { apiService.addAddress(payload); ra.addFlashAttribute("successMsg", "Address added"); }
+        try { stripBlankValues(payload); apiService.addAddress(payload); ra.addFlashAttribute("successMsg", "Address added"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member2";
     }
 
     @PostMapping("/member2/addresses/update")
     public String updateAddress(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { Long id = Long.parseLong(payload.remove("id").toString()); apiService.updateAddress(id, payload); ra.addFlashAttribute("successMsg", "Address updated"); }
+        try { Long id = Long.parseLong(payload.remove("id").toString()); stripBlankValues(payload); apiService.updateAddress(id, payload); ra.addFlashAttribute("successMsg", "Address updated"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member2";
     }
@@ -534,28 +543,28 @@ public class HomeController {
 
     @PostMapping("/member3/customers/add")
     public String addCustomer(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { apiService.addCustomer(payload); ra.addFlashAttribute("successMsg", "Customer added"); }
+        try { stripBlankValues(payload); apiService.addCustomer(payload); ra.addFlashAttribute("successMsg", "Customer added"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member3";
     }
 
     @PostMapping("/member3/customers/update")
     public String updateCustomer(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { Long id = Long.parseLong(payload.remove("id").toString()); apiService.updateCustomer(id, payload); ra.addFlashAttribute("successMsg", "Customer updated"); }
+        try { Long id = Long.parseLong(payload.remove("id").toString()); stripBlankValues(payload); apiService.updateCustomer(id, payload); ra.addFlashAttribute("successMsg", "Customer updated"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member3";
     }
 
     @PostMapping("/member3/transactions/add")
     public String addTransaction(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { apiService.addTransaction(payload); ra.addFlashAttribute("successMsg", "Transaction added"); }
+        try { stripBlankValues(payload); apiService.addTransaction(payload); ra.addFlashAttribute("successMsg", "Transaction added"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member3";
     }
 
     @PostMapping("/member3/transactions/update")
     public String updateTransaction(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { Long id = Long.parseLong(payload.remove("id").toString()); apiService.updateTransaction(id, payload); ra.addFlashAttribute("successMsg", "Transaction updated"); }
+        try { Long id = Long.parseLong(payload.remove("id").toString()); stripBlankValues(payload); apiService.updateTransaction(id, payload); ra.addFlashAttribute("successMsg", "Transaction updated"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Failed: " + e.getMessage()); }
         return "redirect:/member3";
     }
@@ -614,14 +623,14 @@ public class HomeController {
 
     @PostMapping("/member4/food/add")
     public String addFood(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { apiService.addPetFood(payload); ra.addFlashAttribute("successMsg", "Pet Food added"); }
+        try { stripBlankValues(payload); apiService.addPetFood(payload); ra.addFlashAttribute("successMsg", "Pet Food added"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Error: " + e.getMessage()); }
         return "redirect:/member4";
     }
 
     @PostMapping("/member4/food/update")
     public String updateFood(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { Long id = Long.parseLong(payload.remove("id").toString()); apiService.updatePetFood(id, payload); ra.addFlashAttribute("successMsg", "Pet Food updated"); }
+        try { Long id = Long.parseLong(payload.remove("id").toString()); stripBlankValues(payload); apiService.updatePetFood(id, payload); ra.addFlashAttribute("successMsg", "Pet Food updated"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Error: " + e.getMessage()); }
         return "redirect:/member4";
     }
@@ -658,14 +667,14 @@ public class HomeController {
 
     @PostMapping("/member4/vaccinations/add")
     public String addVaccination(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { apiService.addVaccination(payload); ra.addFlashAttribute("successMsg", "Vaccination added"); }
+        try { stripBlankValues(payload); apiService.addVaccination(payload); ra.addFlashAttribute("successMsg", "Vaccination added"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Error: " + e.getMessage()); }
         return "redirect:/member4";
     }
 
     @PostMapping("/member4/vaccinations/update")
     public String updateVaccination(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { Long id = Long.parseLong(payload.remove("id").toString()); apiService.updateVaccination(id, payload); ra.addFlashAttribute("successMsg", "Vaccination updated"); }
+        try { Long id = Long.parseLong(payload.remove("id").toString()); stripBlankValues(payload); apiService.updateVaccination(id, payload); ra.addFlashAttribute("successMsg", "Vaccination updated"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Error: " + e.getMessage()); }
         return "redirect:/member4";
     }
@@ -834,14 +843,14 @@ public class HomeController {
 
     @PostMapping("/member5/grooming/add")
     public String addGrooming(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { apiService.addGroomingService(payload); ra.addFlashAttribute("successMsg", "Grooming service added"); }
+        try { stripBlankValues(payload); apiService.addGroomingService(payload); ra.addFlashAttribute("successMsg", "Grooming service added"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Error: " + e.getMessage()); }
         return "redirect:/member5";
     }
 
     @PostMapping("/member5/grooming/update")
     public String updateGrooming(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
-        try { Long id = Long.parseLong(payload.remove("id").toString()); apiService.updateGroomingService(id, payload); ra.addFlashAttribute("successMsg", "Grooming service updated"); }
+        try { Long id = Long.parseLong(payload.remove("id").toString()); stripBlankValues(payload); apiService.updateGroomingService(id, payload); ra.addFlashAttribute("successMsg", "Grooming service updated"); }
         catch (Exception e) { ra.addFlashAttribute("errorMsg", "Error: " + e.getMessage()); }
         return "redirect:/member5";
     }
@@ -849,6 +858,7 @@ public class HomeController {
     @PostMapping("/member5/suppliers/add")
     public String addSupplier(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
         try {
+            stripBlankValues(payload);
             java.util.Map<String, Object> address = new java.util.HashMap<>();
             if (payload.containsKey("street") && !payload.get("street").toString().isEmpty()) address.put("street", payload.remove("street"));
             if (payload.containsKey("city") && !payload.get("city").toString().isEmpty()) address.put("city", payload.remove("city"));
@@ -865,6 +875,7 @@ public class HomeController {
     public String updateSupplier(@RequestParam Map<String, Object> payload, RedirectAttributes ra) {
         try {
             Long id = Long.parseLong(payload.remove("id").toString());
+            stripBlankValues(payload);
             java.util.Map<String, Object> address = new java.util.HashMap<>();
             if (payload.containsKey("street") && !payload.get("street").toString().isEmpty()) address.put("street", payload.remove("street"));
             if (payload.containsKey("city") && !payload.get("city").toString().isEmpty()) address.put("city", payload.remove("city"));
