@@ -21,5 +21,6 @@ public interface PetService {
     List<PetDTO> getPetsByAge(Integer age);
     List<GroomingServiceDTO> getPetGroomingServices(Long id);
     List<VaccinationDTO> getPetVaccinations(Long id);
-    Page<PetDTO> getPaginated(int page, int size, String sortField, String sortDir);
+    Page<PetDTO> getPaginated(int page, int size, String sortField, String sortDir,
+            String filterField, String filterOp, String filterValue);
 }

@@ -135,8 +135,14 @@ public class PetServiceImpl implements PetService {
     }
 
     @Override
-    public Page<PetDTO> getPaginated(int page, int size, String sortField, String sortDir) {
+    public Page<PetDTO> getPaginated(int page, int size, String sortField, String sortDir,
+            String filterField, String filterOp, String filterValue) {
         Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortField).descending() : Sort.by(sortField).ascending();
+        if (filterField != null && !filterField.isBlank() && filterValue != null && !filterValue.isBlank()) {
+            org.springframework.data.jpa.domain.Specification<Pet> spec = new com.capgemini_sprint_petshop_group11.backend.repository.GenericSpecification<Pet>(
+                    filterField, filterOp, filterValue);
+            return repository.findAll(spec, PageRequest.of(page, size, sort)).map(this::mapToDTO);
+        }
         return repository.findAll(PageRequest.of(page, size, sort)).map(this::mapToDTO);
     }
 

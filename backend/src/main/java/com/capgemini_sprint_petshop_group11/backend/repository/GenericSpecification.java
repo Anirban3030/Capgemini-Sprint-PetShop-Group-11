@@ -29,9 +29,17 @@ public class GenericSpecification<T> implements Specification<T> {
             return cb.conjunction();
         }
 
+        jakarta.persistence.criteria.Path<?> path = root;
         Class<?> fieldType;
         try {
-            fieldType = root.get(field).getJavaType();
+            if (field.contains(".")) {
+                for (String part : field.split("\\.")) {
+                    path = path.get(part);
+                }
+            } else {
+                path = root.get(field);
+            }
+            fieldType = path.getJavaType();
         } catch (IllegalArgumentException e) {
             return cb.conjunction(); // Unknown field, skip filter
         }
@@ -39,20 +47,23 @@ public class GenericSpecification<T> implements Specification<T> {
         switch (operation != null ? operation.toLowerCase() : "eq") {
             case "gt":
                 if (Number.class.isAssignableFrom(fieldType) || fieldType.isPrimitive()) {
-                    return cb.gt(root.get(field), Double.parseDouble(value));
+                    return cb.gt(path.as(Double.class), Double.parseDouble(value));
                 }
-                return cb.greaterThan(root.get(field), value);
+                return cb.greaterThan(path.as(String.class), value);
             case "lt":
                 if (Number.class.isAssignableFrom(fieldType) || fieldType.isPrimitive()) {
-                    return cb.lt(root.get(field), Double.parseDouble(value));
+                    return cb.lt(path.as(Double.class), Double.parseDouble(value));
                 }
-                return cb.lessThan(root.get(field), value);
+                return cb.lessThan(path.as(String.class), value);
             case "eq":
             default:
                 if (Number.class.isAssignableFrom(fieldType) || fieldType.isPrimitive()) {
-                    return cb.equal(root.get(field), Double.parseDouble(value));
+                    return cb.equal(path, Double.parseDouble(value));
                 }
-                return cb.equal(root.get(field), value);
+                if (fieldType.equals(Boolean.class) || fieldType.equals(boolean.class)) {
+                    return cb.equal(path, Boolean.parseBoolean(value));
+                }
+                return cb.equal(path, value);
         }
     }
 }

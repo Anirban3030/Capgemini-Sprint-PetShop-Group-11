@@ -34,6 +34,12 @@ public class ApiService {
     public void addPet(Map<String, Object> payload) {
         restTemplate.postForObject(BASE_URL + "/pets", payload, Map.class);
     }
+    public List<?> getAllCategories() {
+        return restTemplate.getForObject(BASE_URL + "/categories", List.class);
+    }
+    public Map<?, ?> getCategoryById(Long id) {
+        return restTemplate.getForObject(BASE_URL + "/categories/" + id, Map.class);
+    }
 
     // -- Member 2 --
     public List<?> getCustomers() {

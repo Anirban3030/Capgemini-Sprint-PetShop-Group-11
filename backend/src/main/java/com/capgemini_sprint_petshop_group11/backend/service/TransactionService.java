@@ -26,5 +26,6 @@ public interface TransactionService {
 
     List<Map<String, Object>> getProductsByCustomerName(String customerName);
 
-    Page<TransactionDTO> getPaginated(int page, int size, String sortField, String sortDir);
+    Page<TransactionDTO> getPaginated(int page, int size, String sortField, String sortDir,
+            String filterField, String filterOp, String filterValue);
 }

@@ -71,7 +71,10 @@ public class TransactionController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "transactionId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+            @RequestParam(defaultValue = "asc") String sortDir,
+            @RequestParam(required = false) String filterField,
+            @RequestParam(required = false, defaultValue = "eq") String filterOp,
+            @RequestParam(required = false) String filterValue) {
+        return service.getPaginated(page, size, sortField, sortDir, filterField, filterOp, filterValue);
     }
 }

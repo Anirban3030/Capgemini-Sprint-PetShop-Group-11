@@ -1,87 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Member 1 - Roshmita Choudhury — Pet Shop API</title>
-    <link rel="stylesheet" th:href="@{/css/style.css?v=4}" />
-</head>
-<body>
+    <link rel="stylesheet" th:href="@{/css/style.css?v=5}" />
+  </head>
+  <body>
     <div class="topbar">
-        <a href="/" class="topbar-logo">
-            <span class="logo-icon">🐾</span>
-            <span>Pet Shop API</span>
-        </a>
-        <span class="topbar-badge">Member 1 — Roshmita Choudhury</span>
+      <a href="/" class="topbar-logo">
+        <span class="logo-icon">🐾</span>
+        <span>Pet Shop API</span>
+      </a>
+      <span class="topbar-badge">Member 1 — Roshmita Choudhury</span>
     </div>
 
     <div class="container">
-        <a href="/" class="back-btn">&larr; Back to Home</a>
+      <a href="/" class="back-btn">&larr; Back to Home</a>
 
-        <div th:if="${successMsg}" class="alert alert-success" th:text="${successMsg}"></div>
-        <div th:if="${errorMsg}" class="alert alert-error" th:text="${errorMsg}"></div>
+      <div
+        th:if="${successMsg}"
+        class="alert alert-success"
+        th:text="${successMsg}"
+      ></div>
+      <div
+        th:if="${errorMsg}"
+        class="alert alert-error"
+        th:text="${errorMsg}"
+      ></div>
 
-        <h2>Pets &amp; Categories</h2>
-
-        <!-- GET Endpoints -->
-        <div class="section">
-            <h3>📋 View Data</h3>
-            <div class="btn-row">
-                <a href="/member1/pets" class="btn">Get All Pets</a>
-            </div>
-            <form class="inline-form" action="/member1/pets/" method="get" onsubmit="this.action='/member1/pets/' + this.petId.value; return true;">
-                <input type="number" name="petId" placeholder="Pet ID" required />
-                <button type="submit" class="btn">Get Pet by ID</button>
-            </form>
-            <form class="inline-form" action="/member1/pets/category/" method="get" onsubmit="this.action='/member1/pets/category/' + this.catName.value; return true;">
-                <input type="text" name="catName" placeholder="Category Name" required />
-                <button type="submit" class="btn">Get Pets by Category</button>
-            </form>
+      <!-- Member Hero Card -->
+      <div class="member-hero">
+        <div class="member-hero-photo">
+          <img src="/images/member_1.png" alt="Roshmita Choudhury" />
         </div>
-
-        <!-- Search Endpoints -->
-        <div class="section">
-            <h3>🔍 Search</h3>
-            <form class="inline-form" action="/member1/pets/search/breed/" method="get" onsubmit="this.action='/member1/pets/search/breed/' + this.breed.value; return true;">
-                <input type="text" name="breed" placeholder="Breed" required />
-                <button type="submit" class="btn">Search by Breed</button>
-            </form>
-            <form class="inline-form" action="/member1/pets/search/age/" method="get" onsubmit="this.action='/member1/pets/search/age/' + this.age.value; return true;">
-                <input type="number" name="age" placeholder="Age" required />
-                <button type="submit" class="btn">Search by Age</button>
-            </form>
+        <div class="member-hero-info">
+          <div class="member-hero-name">Roshmita Choudhury</div>
+          <div class="member-hero-badges">
+            <span class="superset-badge">Superset ID: 7054779</span>
+            <span class="entity-badge">Pets &amp; Categories</span>
+          </div>
         </div>
+      </div>
 
-        <!-- Add Pet -->
-        <div class="section">
-            <h3>➕ Add Pet</h3>
-            <form action="/member1/pets/add" method="post" class="form-grid">
-                <input type="text" name="name" placeholder="Name" required />
-                <input type="text" name="breed" placeholder="Breed" />
-                <input type="number" name="age" placeholder="Age" />
-                <input type="number" step="0.01" name="price" placeholder="Price" />
-                <input type="text" name="description" placeholder="Description" />
-                <input type="text" name="imageUrl" placeholder="Image URL" />
-                <input type="number" name="categoryId" placeholder="Category ID" />
-                <button type="submit" class="btn btn-success">Add Pet</button>
-            </form>
-        </div>
+      <h2>Pets &amp; Categories</h2>
 
-        <!-- Edit Pet -->
-        <div class="section">
-            <h3>✏️ Edit Pet</h3>
-            <form action="/member1/pets/update" method="post" class="form-grid">
-                <input type="number" name="id" placeholder="Pet ID to Edit" required />
-                <input type="text" name="name" placeholder="Name" />
-                <input type="text" name="breed" placeholder="Breed" />
-                <input type="number" name="age" placeholder="Age" />
-                <input type="number" step="0.01" name="price" placeholder="Price" />
-                <input type="text" name="description" placeholder="Description" />
-                <input type="text" name="imageUrl" placeholder="Image URL" />
-                <input type="number" name="categoryId" placeholder="Category ID" />
-                <button type="submit" class="btn btn-warning">Update Pet</button>
-            </form>
+      <!-- GET Endpoints -->
+      <div class="section">
+        <h3>📋 View Data</h3>
+        <div class="btn-row">
+          <a href="/member1/pets" class="btn">
+            Get All Pets
+            <span class="btn-endpoint">GET /api/pets</span>
+          </a>
+          <a href="/member1/categories" class="btn">
+            Get All Categories
+            <span class="btn-endpoint">GET /api/categories</span>
+          </a>
         </div>
+        <form
+          class="inline-form"
+          action="/member1/pets/"
+          method="get"
+          onsubmit="
+            this.action = '/member1/pets/' + this.petId.value;
+            return true;
+          "
+        >
+          <input type="number" name="petId" placeholder="Pet ID" required />
+          <button type="submit" class="btn">
+            Get Pet by ID
+            <span class="btn-endpoint">GET /api/pets/{id}</span>
+          </button>
+        </form>
+        <form
+          class="inline-form"
+          action="/member1/categories/"
+          method="get"
+          onsubmit="
+            this.action = '/member1/categories/' + this.catId.value;
+            return true;
+          "
+        >
+          <input
+            type="number"
+            name="catId"
+            placeholder="Category ID"
+            required
+          />
+          <button type="submit" class="btn">
+            Get Category by ID
+            <span class="btn-endpoint">GET /api/categories/{id}</span>
+          </button>
+        </form>
+        <form
+          class="inline-form"
+          action="/member1/pets/category/"
+          method="get"
+          onsubmit="
+            this.action = '/member1/pets/category/' + this.catName.value;
+            return true;
+          "
+        >
+          <input
+            type="text"
+            name="catName"
+            placeholder="Category Name"
+            required
+          />
+          <button type="submit" class="btn">
+            Get Pets by Category
+            <span class="btn-endpoint">GET /api/pets/category/{name}</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Search Endpoints -->
+      <div class="section">
+        <h3>🔍 Search</h3>
+        <form
+          class="inline-form"
+          action="/member1/pets/search/breed/"
+          method="get"
+          onsubmit="
+            this.action = '/member1/pets/search/breed/' + this.breed.value;
+            return true;
+          "
+        >
+          <input type="text" name="breed" placeholder="Breed" required />
+          <button type="submit" class="btn">
+            Search by Breed
+            <span class="btn-endpoint">GET /api/pets/search/breed</span>
+          </button>
+        </form>
+        <form
+          class="inline-form"
+          action="/member1/pets/search/age/"
+          method="get"
+          onsubmit="
+            this.action = '/member1/pets/search/age/' + this.age.value;
+            return true;
+          "
+        >
+          <input type="number" name="age" placeholder="Age" required />
+          <button type="submit" class="btn">
+            Search by Age
+            <span class="btn-endpoint">GET /api/pets/search/age</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Add Pet -->
+      <div class="section">
+        <h3>➕ Add Pet</h3>
+        <form action="/member1/pets/add" method="post" class="form-grid">
+          <input type="text" name="name" placeholder="Name" required />
+          <input type="text" name="breed" placeholder="Breed" />
+          <input type="number" name="age" placeholder="Age" />
+          <input type="number" step="0.01" name="price" placeholder="Price" />
+          <input type="text" name="description" placeholder="Description" />
+          <input type="text" name="imageUrl" placeholder="Image URL" />
+          <input type="number" name="categoryId" placeholder="Category ID" />
+          <button type="submit" class="btn btn-success">
+            Add Pet
+            <span class="btn-endpoint">POST /api/pets</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Edit Pet -->
+      <div class="section">
+        <h3>✏️ Edit Pet</h3>
+        <form action="/member1/pets/update" method="post" class="form-grid">
+          <input
+            type="number"
+            name="id"
+            placeholder="Pet ID to Edit"
+            required
+          />
+          <input type="text" name="name" placeholder="Name" />
+          <input type="text" name="breed" placeholder="Breed" />
+          <input type="number" name="age" placeholder="Age" />
+          <input type="number" step="0.01" name="price" placeholder="Price" />
+          <input type="text" name="description" placeholder="Description" />
+          <input type="text" name="imageUrl" placeholder="Image URL" />
+          <input type="number" name="categoryId" placeholder="Category ID" />
+          <button type="submit" class="btn btn-warning">
+            Update Pet
+            <span class="btn-endpoint">PUT /api/pets/{id}</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Add Category -->
+      <div class="section">
+        <h3>➕ Add Category</h3>
+        <form action="/member1/categories/add" method="post" class="form-grid">
+          <input type="text" name="name" placeholder="Category Name" required />
+          <input type="text" name="description" placeholder="Description" />
+          <button type="submit" class="btn btn-success">
+            Add Category
+            <span class="btn-endpoint">POST /api/categories</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Edit Category -->
+      <div class="section">
+        <h3>✏️ Edit Category</h3>
+        <form
+          action="/member1/categories/update"
+          method="post"
+          class="form-grid"
+        >
+          <input
+            type="number"
+            name="id"
+            placeholder="Category ID to Edit"
+            required
+          />
+          <input type="text" name="name" placeholder="Category Name" />
+          <input type="text" name="description" placeholder="Description" />
+          <button type="submit" class="btn btn-warning">
+            Update Category
+            <span class="btn-endpoint">PUT /api/categories/{id}</span>
+          </button>
+        </form>
+      </div>
     </div>
-</body>
+  </body>
 </html>

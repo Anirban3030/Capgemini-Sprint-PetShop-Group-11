@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 
-
 @RestController
 @RequestMapping("/categories")
 @CrossOrigin("*")
@@ -54,6 +53,7 @@ public class CategoryController {
             @RequestParam(required = false) String filterField,
             @RequestParam(required = false, defaultValue = "eq") String filterOp,
             @RequestParam(required = false) String filterValue) {
-        return ResponseEntity.ok(service.getPaginated(page, size, sortField, sortDir, filterField, filterOp, filterValue));
+        return ResponseEntity
+                .ok(service.getPaginated(page, size, sortField, sortDir, filterField, filterOp, filterValue));
     }
 }
