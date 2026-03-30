@@ -1,4 +1,4 @@
-package com.capgemini_sprint_petshop_group11.backend.service;
+package com.capgemini_sprint_petshop_group11.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Customer;
@@ -7,6 +7,8 @@ import com.capgemini_sprint_petshop_group11.backend.entity.Transaction;
 import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.TransactionRepository;
+import com.capgemini_sprint_petshop_group11.backend.service.TransactionServiceImpl;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

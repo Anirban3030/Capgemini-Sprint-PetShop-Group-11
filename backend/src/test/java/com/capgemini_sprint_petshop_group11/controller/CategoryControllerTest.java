@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.CategoryController;
 import com.capgemini_sprint_petshop_group11.backend.dto.PetCategoryDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetCategoryService;
 import org.junit.jupiter.api.BeforeEach;

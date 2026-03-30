@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.PetFoodController;
 import com.capgemini_sprint_petshop_group11.backend.dto.PetFoodDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetFoodService;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,8 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class PetFoodControllerTest {
 
     private MockMvc mockMvc;
-    @Mock private PetFoodService service;
-    @InjectMocks private PetFoodController controller;
+    @Mock
+    private PetFoodService service;
+    @InjectMocks
+    private PetFoodController controller;
 
     @BeforeEach
     void setUp() {
@@ -49,23 +52,22 @@ public class PetFoodControllerTest {
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
         mockMvc.perform(post("/pet-food").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Premium Kibble\",\"brand\":\"PetCo\"}"))
-            .andExpect(status().isCreated());
+                .content("{\"name\":\"Premium Kibble\",\"brand\":\"PetCo\"}"))
+                .andExpect(status().isCreated());
     }
 
     @Test
     void patchPetFood() throws Exception {
         when(service.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/pet-food/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"name\":\"Organic Mix\"}"))
-            .andExpect(status().isOk());
+                .content("{\"name\":\"Organic Mix\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchBrand() throws Exception {
         when(service.getByBrand("PetCo")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/pet-food/search/brand").param("brand", "PetCo"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 }
-

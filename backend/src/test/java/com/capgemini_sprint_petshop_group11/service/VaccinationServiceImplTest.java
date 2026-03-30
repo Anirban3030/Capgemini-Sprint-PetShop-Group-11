@@ -1,8 +1,10 @@
-package com.capgemini_sprint_petshop_group11.backend.service;
+package com.capgemini_sprint_petshop_group11.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Vaccination;
 import com.capgemini_sprint_petshop_group11.backend.repository.VaccinationRepository;
+import com.capgemini_sprint_petshop_group11.backend.service.VaccinationServiceImpl;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -121,4 +123,3 @@ class VaccinationServiceImplTest {
         assertThat(result.get(0).getAvailable()).isTrue();
     }
 }
-

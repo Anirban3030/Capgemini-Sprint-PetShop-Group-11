@@ -1,8 +1,10 @@
-package com.capgemini_sprint_petshop_group11.backend.service;
+package com.capgemini_sprint_petshop_group11.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetCategoryDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.PetCategory;
 import com.capgemini_sprint_petshop_group11.backend.repository.PetCategoryRepository;
+import com.capgemini_sprint_petshop_group11.backend.service.PetCategoryServiceImpl;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

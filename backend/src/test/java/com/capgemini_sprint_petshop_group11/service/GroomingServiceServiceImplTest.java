@@ -1,8 +1,10 @@
-package com.capgemini_sprint_petshop_group11.backend.service;
+package com.capgemini_sprint_petshop_group11.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.GroomingService;
 import com.capgemini_sprint_petshop_group11.backend.repository.GroomingServiceRepository;
+import com.capgemini_sprint_petshop_group11.backend.service.GroomingServiceServiceImpl;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

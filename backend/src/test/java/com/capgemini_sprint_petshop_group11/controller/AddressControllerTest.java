@@ -1,5 +1,6 @@
-package com.capgemini_sprint_petshop_group11.backend.controller;
+package com.capgemini_sprint_petshop_group11.controller;
 
+import com.capgemini_sprint_petshop_group11.backend.controller.AddressController;
 import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.AddressService;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,8 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class AddressControllerTest {
 
     private MockMvc mockMvc;
-    @Mock private AddressService service;
-    @InjectMocks private AddressController controller;
+    @Mock
+    private AddressService service;
+    @InjectMocks
+    private AddressController controller;
 
     @BeforeEach
     void setUp() {
@@ -45,7 +48,7 @@ public class AddressControllerTest {
     void getAll() throws Exception {
         when(service.getAll()).thenReturn(List.of(sample()));
         mockMvc.perform(get("/addresses")).andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].street").value("123 Main St"));
+                .andExpect(jsonPath("$[0].street").value("123 Main St"));
     }
 
     @Test
@@ -58,52 +61,52 @@ public class AddressControllerTest {
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
         mockMvc.perform(post("/addresses").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"street\":\"123 Main St\",\"city\":\"Springfield\",\"state\":\"IL\",\"zipCode\":\"62704\"}"))
-            .andExpect(status().isCreated());
+                .content(
+                        "{\"street\":\"123 Main St\",\"city\":\"Springfield\",\"state\":\"IL\",\"zipCode\":\"62704\"}"))
+                .andExpect(status().isCreated());
     }
 
     @Test
     void update() throws Exception {
         when(service.update(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(put("/addresses/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"street\":\"456 Oak Ave\",\"city\":\"Chicago\",\"state\":\"IL\",\"zipCode\":\"60601\"}"))
-            .andExpect(status().isOk());
+                .content("{\"street\":\"456 Oak Ave\",\"city\":\"Chicago\",\"state\":\"IL\",\"zipCode\":\"60601\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void patchAddress() throws Exception {
         when(service.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/addresses/1").contentType(MediaType.APPLICATION_JSON)
-            .content("{\"city\":\"Chicago\"}"))
-            .andExpect(status().isOk());
+                .content("{\"city\":\"Chicago\"}"))
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchStreet() throws Exception {
         when(service.getByStreet("Main")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/addresses/search/street").param("street", "Main"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchCity() throws Exception {
         when(service.getByCity("Springfield")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/addresses/search/city").param("city", "Springfield"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchState() throws Exception {
         when(service.getByState("IL")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/addresses/search/state").param("state", "IL"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 
     @Test
     void searchZipcode() throws Exception {
         when(service.getByZipCode("62704")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/addresses/search/zipcode").param("zipcode", "62704"))
-            .andExpect(status().isOk());
+                .andExpect(status().isOk());
     }
 }
-

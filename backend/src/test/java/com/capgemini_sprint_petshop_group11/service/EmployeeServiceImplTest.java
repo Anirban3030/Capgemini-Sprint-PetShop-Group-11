@@ -1,4 +1,4 @@
-package com.capgemini_sprint_petshop_group11.backend.service;
+package com.capgemini_sprint_petshop_group11.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.EmployeeDTO;
@@ -6,6 +6,8 @@ import com.capgemini_sprint_petshop_group11.backend.entity.Address;
 import com.capgemini_sprint_petshop_group11.backend.entity.Employee;
 import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.EmployeeRepository;
+import com.capgemini_sprint_petshop_group11.backend.service.EmployeeServiceImpl;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
