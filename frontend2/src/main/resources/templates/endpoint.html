@@ -1,26 +1,30 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title th:text="'Execute — ' + ${endpoint.name}"></title>
-  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
   <style>
     .response-table-wrapper {
       overflow-x: auto;
       padding: 16px 20px;
       background: var(--surface);
     }
+
     .response-table {
       width: 100%;
       border-collapse: collapse;
       font-family: var(--font-ui);
       font-size: 0.82rem;
     }
+
     .response-table thead tr {
       background: var(--surface-2);
       border-bottom: 2px solid var(--border);
     }
+
     .response-table thead th {
       padding: 10px 14px;
       text-align: left;
@@ -31,23 +35,28 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+
     .response-table tbody tr {
       border-bottom: 1px solid var(--border);
       transition: background 0.15s;
     }
+
     .response-table tbody tr:hover {
       background: var(--accent-light);
     }
+
     .response-table tbody td {
       padding: 9px 14px;
       color: var(--text);
       vertical-align: top;
     }
+
     .response-table tbody td.cell-id {
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--text-muted);
     }
+
     .cell-nested {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -62,6 +71,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
     .response-raw-toggle {
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -73,350 +83,349 @@
       font-family: var(--font-ui);
       transition: all 0.15s;
     }
+
     .response-raw-toggle:hover {
       color: var(--accent);
       border-color: var(--accent-mid);
       background: var(--accent-light);
     }
+
     .response-count {
-       font-size: 0.75rem;
-       color: var(--text-muted);
-       font-family: var(--font-mono);
-     }
-     /* Pagination and Sorting Styles */
-     .pagination-container {
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       gap: 8px;
-       padding: 16px 20px;
-       background: var(--surface-2);
-       border-top: 1px solid var(--border);
-       flex-wrap: wrap;
-     }
-     .pagination-btn {
-       font-size: 0.75rem;
-       color: var(--text-sub);
-       background: var(--surface);
-       border: 1px solid var(--border);
-       padding: 6px 12px;
-       border-radius: 5px;
-       cursor: pointer;
-       transition: all 0.15s;
-     }
-     .pagination-btn:hover {
-       background: var(--accent-light);
-       border-color: var(--accent-mid);
-       color: var(--accent);
-     }
-     .pagination-btn.active {
-       background: var(--accent);
-       border-color: var(--accent);
-       color: #fff;
-     }
-     .pagination-btn:disabled {
-       opacity: 0.5;
-       cursor: not-allowed;
-     }
-     .pagination-info {
-       font-size: 0.75rem;
-       color: var(--text-muted);
-       font-family: var(--font-mono);
-       margin: 0 8px;
-     }
-     .sortable-header {
-       cursor: pointer;
-       user-select: none;
-       position: relative;
-       padding-right: 16px;
-     }
-     .sortable-header:hover {
-       color: var(--accent);
-     }
-     .sort-indicator {
-       position: absolute;
-       right: 4px;
-       font-size: 0.65rem;
-       opacity: 0.4;
-     }
-     .sort-indicator.active {
-       opacity: 1;
-       color: var(--accent);
-     }
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Pagination and Sorting Styles */
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 20px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .pagination-btn {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pagination-btn:hover {
+      background: var(--accent-light);
+      border-color: var(--accent-mid);
+      color: var(--accent);
+    }
+
+    .pagination-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .pagination-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pagination-info {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin: 0 8px;
+    }
+
+    .sortable-header {
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      padding-right: 16px;
+    }
+
+    .sortable-header:hover {
+      color: var(--accent);
+    }
+
+    .sort-indicator {
+      position: absolute;
+      right: 4px;
+      font-size: 0.65rem;
+      opacity: 0.4;
+    }
+
+    .sort-indicator.active {
+      opacity: 1;
+      color: var(--accent);
+    }
   </style>
 </head>
+
 <body>
-<div th:replace="~{fragments/header :: topbar('Execute — ' + ${endpoint.name})}"></div>
+  <div th:replace="~{fragments/header :: topbar('Execute — ' + ${endpoint.name})}"></div>
 
-<div class="container">
-  <a th:href="@{/member/{id}/entity/{eid}(id=${member.id}, eid=${entity.id})}"
-     class="back-btn"
-     th:text="'← Back to ' + ${entity.name}"></a>
+  <div class="container">
+    <a th:href="@{/member/{id}/entity/{eid}(id=${member.id}, eid=${entity.id})}" class="back-btn"
+      th:text="'← Back to ' + ${entity.name}"></a>
 
-  <div class="endpoint-execution-card">
+    <div class="endpoint-execution-card">
 
-    <div class="endpoint-exec-header">
-      <span th:class="'method-badge method-' + ${endpoint.method.toLowerCase()}"
-            th:text="${endpoint.method}"></span>
-      <span class="url-pattern-large" th:text="${endpoint.urlPattern}"></span>
-    </div>
+      <div class="endpoint-exec-header">
+        <span th:class="'method-badge method-' + ${endpoint.method.toLowerCase()}" th:text="${endpoint.method}"></span>
+        <span class="url-pattern-large" th:text="${endpoint.urlPattern}"></span>
+      </div>
 
-    <div class="endpoint-exec-body">
-      <h2 th:text="${endpoint.name}"></h2>
+      <div class="endpoint-exec-body">
+        <h2 th:text="${endpoint.name}"></h2>
 
-      <form method="post" class="form-grid">
+        <form method="post" class="form-grid">
 
-        <div th:each="p : ${endpoint.params}" class="form-group">
-          <label>
-            <span th:text="${p.name}"></span>
-            <span th:if="${p.required}" class="required-star">*</span>
-            <span th:if="${p.pathVariable}" class="path-var-tag">path</span>
-            <span th:unless="${p.pathVariable}" class="param-type-tag" th:text="${p.type}"></span>
-          </label>
+          <div th:each="p : ${endpoint.params}" class="form-group">
+            <label>
+              <span th:text="${p.name}"></span>
+              <span th:if="${p.required}" class="required-star">*</span>
+              <span th:if="${p.pathVariable}" class="path-var-tag">path</span>
+              <span th:unless="${p.pathVariable}" class="param-type-tag" th:text="${p.type}"></span>
+            </label>
 
-          <textarea
-                  th:if="${p.name == 'jsonData'}"
-                  th:name="${p.name}"
-                  th:required="${p.required}"
-                  class="form-control"
-                  rows="5"
-                  placeholder='{"key": "value"}'></textarea>
+            <textarea th:if="${p.name == 'jsonData'}" th:name="${p.name}" th:required="${p.required}"
+              class="form-control" rows="5" placeholder='{"key": "value"}'></textarea>
 
-          <!-- Boolean input: render as select dropdown -->
-          <select
-                  th:if="${p.type == 'boolean' && p.name != 'jsonData'}"
-                  th:name="${p.name}"
-                  th:required="${p.required}"
-                  class="form-control">
-            <option value="">-- Select --</option>
-            <option value="true">True</option>
-            <option value="false">False</option>
-          </select>
+            <!-- Boolean input: render as select dropdown -->
+            <select th:if="${p.type == 'boolean' && p.name != 'jsonData'}" th:name="${p.name}"
+              th:required="${p.required}" class="form-control">
+              <option value="">-- Select --</option>
+              <option value="true">True</option>
+              <option value="false">False</option>
+            </select>
 
-          <!-- Regular input for other types -->
-          <input
-                  th:if="${p.type != 'boolean' && p.name != 'jsonData'}"
-                  th:type="${p.type}"
-                  th:name="${p.name}"
-                  th:required="${p.required}"
-                  th:placeholder="${p.pathVariable ? '{' + p.name + '}' : 'Enter ' + p.name}"
-                  class="form-control"/>
-        </div>
+            <!-- Regular input for other types -->
+            <input th:if="${p.type != 'boolean' && p.name != 'jsonData'}" th:type="${p.type}" th:name="${p.name}"
+              th:required="${p.required}" th:placeholder="${p.pathVariable ? '{' + p.name + '}' : 'Enter ' + p.name}"
+              class="form-control" />
+          </div>
 
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">
-            ▶ Execute Request
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Response panel -->
-  <div th:if="${responsePayload != null}" class="response-card">
-    <div class="response-header">
-      <h3>Response</h3>
-      <div style="display:flex; align-items:center; gap:12px;">
-        <span class="response-count" id="response-count"></span>
-        <button class="response-raw-toggle" id="toggle-raw" onclick="toggleView()">Show Raw</button>
-        <span class="response-dot"></span>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              ▶ Execute Request
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
-     <!-- Table view (default) -->
-     <div id="table-view" class="response-table-wrapper">
-       <table class="response-table" id="response-table">
-         <thead id="table-head"></thead>
-         <tbody id="table-body"></tbody>
-       </table>
-       <div class="pagination-container" id="pagination-container" style="display:none;">
-         <button class="pagination-btn" id="prev-btn" onclick="previousPage()">← Previous</button>
-         <div class="pagination-info">
-           <span id="current-page">1</span> / <span id="total-pages">1</span>
-           (<span id="row-info">0-0 of 0</span>)
-         </div>
-         <button class="pagination-btn" id="next-btn" onclick="nextPage()">Next →</button>
-       </div>
-     </div>
+    <!-- Response panel -->
+    <div th:if="${responsePayload != null}" class="response-card">
+      <div class="response-header">
+        <h3>Response</h3>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="response-count" id="response-count"></span>
+          <button class="response-raw-toggle" id="toggle-raw" onclick="toggleView()">Show Raw</button>
+          <span class="response-dot"></span>
+        </div>
+      </div>
 
-    <!-- Raw JSON view (hidden by default) -->
-    <div id="raw-view" style="display:none;" class="response-body">
-      <pre th:text="${responsePayload}"></pre>
+      <!-- Table view (default) -->
+      <div id="table-view" class="response-table-wrapper">
+        <table class="response-table" id="response-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <div class="pagination-container" id="pagination-container" style="display:none;">
+          <button class="pagination-btn" id="prev-btn" onclick="previousPage()">← Previous</button>
+          <div class="pagination-info">
+            <span id="current-page">1</span> / <span id="total-pages">1</span>
+            (<span id="row-info">0-0 of 0</span>)
+          </div>
+          <button class="pagination-btn" id="next-btn" onclick="nextPage()">Next →</button>
+        </div>
+      </div>
+
+      <!-- Raw JSON view (hidden by default) -->
+      <div id="raw-view" style="display:none;" class="response-body">
+        <pre th:text="${responsePayload}"></pre>
+      </div>
     </div>
+
+    <!-- Hidden element carrying the JSON payload for JS to read -->
+    <script th:if="${responsePayload != null}" th:inline="javascript">
+      const RAW_PAYLOAD = /*[[${responsePayload}]]*/ '';
+    </script>
+
+    <script th:if="${responsePayload != null}">
+      let showingRaw = false;
+      let allRows = [];
+      let currentPage = 1;
+      const ROWS_PER_PAGE = 10;
+      let sortColumn = null;
+      let sortAscending = true;
+
+      function toggleView() {
+        showingRaw = !showingRaw;
+        document.getElementById('table-view').style.display = showingRaw ? 'none' : 'block';
+        document.getElementById('raw-view').style.display = showingRaw ? 'block' : 'none';
+        document.getElementById('toggle-raw').textContent = showingRaw ? 'Show Table' : 'Show Raw';
+      }
+
+      function sortTable(column) {
+        // If clicking the same column, toggle sort direction
+        if (sortColumn === column) {
+          sortAscending = !sortAscending;
+        } else {
+          sortColumn = column;
+          sortAscending = true;
+        }
+        currentPage = 1;
+        renderTable(allRows);
+      }
+
+      function getSortedRows() {
+        let sorted = [...allRows];
+        if (sortColumn !== null) {
+          sorted.sort((a, b) => {
+            const aVal = a[sortColumn];
+            const bVal = b[sortColumn];
+
+            // Handle null/undefined
+            if (aVal === null || aVal === undefined) return sortAscending ? 1 : -1;
+            if (bVal === null || bVal === undefined) return sortAscending ? -1 : 1;
+
+            // Handle numeric values
+            if (typeof aVal === 'number' && typeof bVal === 'number') {
+              return sortAscending ? aVal - bVal : bVal - aVal;
+            }
+
+            // Handle string values
+            const aStr = String(aVal).toLowerCase();
+            const bStr = String(bVal).toLowerCase();
+            return sortAscending
+              ? aStr.localeCompare(bStr)
+              : bStr.localeCompare(aStr);
+          });
+        }
+        return sorted;
+      }
+
+      function updatePagination() {
+        const sorted = getSortedRows();
+        const totalRows = sorted.length;
+        const totalPages = Math.ceil(totalRows / ROWS_PER_PAGE);
+        const startRow = (currentPage - 1) * ROWS_PER_PAGE + 1;
+        const endRow = Math.min(currentPage * ROWS_PER_PAGE, totalRows);
+
+        document.getElementById('current-page').textContent = currentPage;
+        document.getElementById('total-pages').textContent = totalPages;
+        document.getElementById('row-info').textContent =
+          totalRows > 0 ? `${startRow}-${endRow} of ${totalRows}` : '0-0 of 0';
+
+        document.getElementById('prev-btn').disabled = currentPage === 1;
+        document.getElementById('next-btn').disabled = currentPage === totalPages || totalPages === 0;
+
+        if (totalRows > ROWS_PER_PAGE) {
+          document.getElementById('pagination-container').style.display = 'flex';
+        } else {
+          document.getElementById('pagination-container').style.display = 'none';
+        }
+      }
+
+      function renderTableContent(sorted) {
+        const head = document.getElementById('table-head');
+        const body = document.getElementById('table-body');
+        const countEl = document.getElementById('response-count');
+
+        const totalRows = sorted.length;
+
+        if (totalRows === 0) {
+          body.innerHTML = '<tr><td style="padding:16px;color:var(--text-muted)">No records found.</td></tr>';
+          head.innerHTML = '';
+          return;
+        }
+
+        // Count badge
+        countEl.textContent = totalRows + (totalRows === 1 ? ' record' : ' records');
+
+        // Build headers from keys of first row
+        const keys = Object.keys(sorted[0]);
+        head.innerHTML = '<tr>' + keys.map(k => {
+          const indicator = sortColumn === k
+            ? `<span class="sort-indicator active">${sortAscending ? '▲' : '▼'}</span>`
+            : `<span class="sort-indicator">⇅</span>`;
+          return `<th class="sortable-header" onclick="sortTable('${k}')">${k}${indicator}</th>`;
+        }).join('') + '</tr>';
+
+        // Get paginated rows
+        const startIdx = (currentPage - 1) * ROWS_PER_PAGE;
+        const endIdx = Math.min(startIdx + ROWS_PER_PAGE, totalRows);
+        const paginatedRows = sorted.slice(startIdx, endIdx);
+
+        // Build rows
+        body.innerHTML = paginatedRows.map(row =>
+          '<tr>' + keys.map(k => {
+            const val = row[k];
+            if (val === null || val === undefined) {
+              return '<td style="color:var(--text-muted);font-style:italic">null</td>';
+            }
+            if (typeof val === 'object') {
+              const preview = JSON.stringify(val);
+              return '<td><span class="cell-nested" title="' + preview.replace(/"/g, '&quot;') + '">' + preview + '</span></td>';
+            }
+            // Highlight ID columns in mono
+            const isId = k.toLowerCase().includes('id');
+            return '<td class="' + (isId ? 'cell-id' : '') + '">' + val + '</td>';
+          }).join('') + '</tr>'
+        ).join('');
+      }
+
+      function renderTable(data) {
+        // Normalize: wrap single object in array
+        allRows = Array.isArray(data) ? data : [data];
+        renderTableContent(getSortedRows());
+        updatePagination();
+      }
+
+      function previousPage() {
+        if (currentPage > 1) {
+          currentPage--;
+          renderTableContent(getSortedRows());
+          updatePagination();
+        }
+      }
+
+      function nextPage() {
+        const sorted = getSortedRows();
+        const totalPages = Math.ceil(sorted.length / ROWS_PER_PAGE);
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderTableContent(getSortedRows());
+          updatePagination();
+        }
+      }
+
+      // Parse and render on page load
+      console.log("RAW_PAYLOAD type:", typeof RAW_PAYLOAD);
+      console.log("RAW_PAYLOAD value:", RAW_PAYLOAD);
+      try {
+        const parsed = JSON.parse(RAW_PAYLOAD);
+        console.log("Parsed JSON:", parsed);
+        renderTable(parsed);
+      } catch (e) {
+        console.error("JSON parse error:", e);
+        console.error("RAW_PAYLOAD was:", RAW_PAYLOAD);
+        // Not JSON (e.g. plain error string) — just show raw
+        document.getElementById('table-view').style.display = 'none';
+        document.getElementById('raw-view').style.display = 'block';
+        document.getElementById('toggle-raw').style.display = 'none';
+      }
+    </script>
+
   </div>
-
-   <!-- Hidden element carrying the JSON payload for JS to read -->
-   <script th:if="${responsePayload != null}"
-           th:inline="javascript">
-     const RAW_PAYLOAD = /*[[${responsePayload}]]*/ '';
-   </script>
-
-   <script th:if="${responsePayload != null}">
-     let showingRaw = false;
-     let allRows = [];
-     let currentPage = 1;
-     const ROWS_PER_PAGE = 10;
-     let sortColumn = null;
-     let sortAscending = true;
-
-     function toggleView() {
-       showingRaw = !showingRaw;
-       document.getElementById('table-view').style.display = showingRaw ? 'none' : 'block';
-       document.getElementById('raw-view').style.display  = showingRaw ? 'block' : 'none';
-       document.getElementById('toggle-raw').textContent  = showingRaw ? 'Show Table' : 'Show Raw';
-     }
-
-     function sortTable(column) {
-       // If clicking the same column, toggle sort direction
-       if (sortColumn === column) {
-         sortAscending = !sortAscending;
-       } else {
-         sortColumn = column;
-         sortAscending = true;
-       }
-       currentPage = 1;
-       renderTable(allRows);
-     }
-
-     function getSortedRows() {
-       let sorted = [...allRows];
-       if (sortColumn !== null) {
-         sorted.sort((a, b) => {
-           const aVal = a[sortColumn];
-           const bVal = b[sortColumn];
-
-           // Handle null/undefined
-           if (aVal === null || aVal === undefined) return sortAscending ? 1 : -1;
-           if (bVal === null || bVal === undefined) return sortAscending ? -1 : 1;
-
-           // Handle numeric values
-           if (typeof aVal === 'number' && typeof bVal === 'number') {
-             return sortAscending ? aVal - bVal : bVal - aVal;
-           }
-
-           // Handle string values
-           const aStr = String(aVal).toLowerCase();
-           const bStr = String(bVal).toLowerCase();
-           return sortAscending
-             ? aStr.localeCompare(bStr)
-             : bStr.localeCompare(aStr);
-         });
-       }
-       return sorted;
-     }
-
-     function updatePagination() {
-       const sorted = getSortedRows();
-       const totalRows = sorted.length;
-       const totalPages = Math.ceil(totalRows / ROWS_PER_PAGE);
-       const startRow = (currentPage - 1) * ROWS_PER_PAGE + 1;
-       const endRow = Math.min(currentPage * ROWS_PER_PAGE, totalRows);
-
-       document.getElementById('current-page').textContent = currentPage;
-       document.getElementById('total-pages').textContent = totalPages;
-       document.getElementById('row-info').textContent =
-         totalRows > 0 ? `${startRow}-${endRow} of ${totalRows}` : '0-0 of 0';
-
-       document.getElementById('prev-btn').disabled = currentPage === 1;
-       document.getElementById('next-btn').disabled = currentPage === totalPages || totalPages === 0;
-
-       if (totalRows > ROWS_PER_PAGE) {
-         document.getElementById('pagination-container').style.display = 'flex';
-       } else {
-         document.getElementById('pagination-container').style.display = 'none';
-       }
-     }
-
-     function renderTableContent(sorted) {
-       const head = document.getElementById('table-head');
-       const body = document.getElementById('table-body');
-       const countEl = document.getElementById('response-count');
-
-       const totalRows = sorted.length;
-
-       if (totalRows === 0) {
-         body.innerHTML = '<tr><td style="padding:16px;color:var(--text-muted)">No records found.</td></tr>';
-         head.innerHTML = '';
-         return;
-       }
-
-       // Count badge
-       countEl.textContent = totalRows + (totalRows === 1 ? ' record' : ' records');
-
-       // Build headers from keys of first row
-       const keys = Object.keys(sorted[0]);
-       head.innerHTML = '<tr>' + keys.map(k => {
-         const indicator = sortColumn === k
-           ? `<span class="sort-indicator active">${sortAscending ? '▲' : '▼'}</span>`
-           : `<span class="sort-indicator">⇅</span>`;
-         return `<th class="sortable-header" onclick="sortTable('${k}')">${k}${indicator}</th>`;
-       }).join('') + '</tr>';
-
-       // Get paginated rows
-       const startIdx = (currentPage - 1) * ROWS_PER_PAGE;
-       const endIdx = Math.min(startIdx + ROWS_PER_PAGE, totalRows);
-       const paginatedRows = sorted.slice(startIdx, endIdx);
-
-       // Build rows
-       body.innerHTML = paginatedRows.map(row =>
-         '<tr>' + keys.map(k => {
-           const val = row[k];
-           if (val === null || val === undefined) {
-             return '<td style="color:var(--text-muted);font-style:italic">null</td>';
-           }
-           if (typeof val === 'object') {
-             const preview = JSON.stringify(val);
-             return '<td><span class="cell-nested" title="' + preview.replace(/"/g,'&quot;') + '">' + preview + '</span></td>';
-           }
-           // Highlight ID columns in mono
-           const isId = k.toLowerCase().includes('id');
-           return '<td class="' + (isId ? 'cell-id' : '') + '">' + val + '</td>';
-         }).join('') + '</tr>'
-       ).join('');
-     }
-
-     function renderTable(data) {
-       // Normalize: wrap single object in array
-       allRows = Array.isArray(data) ? data : [data];
-       renderTableContent(getSortedRows());
-       updatePagination();
-     }
-
-     function previousPage() {
-       if (currentPage > 1) {
-         currentPage--;
-         renderTableContent(getSortedRows());
-         updatePagination();
-       }
-     }
-
-     function nextPage() {
-       const sorted = getSortedRows();
-       const totalPages = Math.ceil(sorted.length / ROWS_PER_PAGE);
-       if (currentPage < totalPages) {
-         currentPage++;
-         renderTableContent(getSortedRows());
-         updatePagination();
-       }
-     }
-
-     // Parse and render on page load
-     console.log("RAW_PAYLOAD type:", typeof RAW_PAYLOAD);
-     console.log("RAW_PAYLOAD value:", RAW_PAYLOAD);
-     try {
-       const parsed = JSON.parse(RAW_PAYLOAD);
-       console.log("Parsed JSON:", parsed);
-       renderTable(parsed);
-     } catch (e) {
-       console.error("JSON parse error:", e);
-       console.error("RAW_PAYLOAD was:", RAW_PAYLOAD);
-       // Not JSON (e.g. plain error string) — just show raw
-       document.getElementById('table-view').style.display = 'none';
-       document.getElementById('raw-view').style.display = 'block';
-       document.getElementById('toggle-raw').style.display = 'none';
-     }
-   </script>
-
-</div>
 </body>
+
 </html>
