@@ -61,21 +61,20 @@ class CustomerServiceImplTest {
     @Test
     void getAll_ShouldReturnListOfCustomers() {
         when(repository.findAll()).thenReturn(List.of(customerEntity));
-        // removed: transactionRepository stub — getAll uses includeTransactions=false,
-        // never calls it
+        
 
         List<CustomerDTO> result = service.getAll();
 
         assertThat(result).isNotNull().hasSize(1);
         assertThat(result.get(0).getFirstName()).isEqualTo("Alice");
         verify(repository, times(1)).findAll();
-        verifyNoInteractions(transactionRepository); // confirms no transaction calls in getAll
+        verifyNoInteractions(transactionRepository); 
     }
 
     @Test
     void getById_ShouldReturnCustomer_WhenFound() {
         when(repository.findById(1L)).thenReturn(Optional.of(customerEntity));
-        // getById uses includeTransactions=true, so this stub IS needed
+        
         when(transactionRepository.findByCustomerCustomerId(1L)).thenReturn(Collections.emptyList());
 
         CustomerDTO result = service.getById(1L);
@@ -97,8 +96,7 @@ class CustomerServiceImplTest {
     @Test
     void create_ShouldSaveAndReturnCustomer() {
         when(repository.save(any(Customer.class))).thenReturn(customerEntity);
-        // removed: transactionRepository stub — create uses includeTransactions=false,
-        // never calls it
+        
 
         CustomerDTO result = service.create(customerDTO);
 
@@ -137,8 +135,7 @@ class CustomerServiceImplTest {
     @Test
     void getByFirstName_ShouldReturnMatchingCustomers() {
         when(repository.findByFirstName("Alice")).thenReturn(List.of(customerEntity));
-        // removed: transactionRepository stub — uses includeTransactions=false
-
+        
         List<CustomerDTO> result = service.getByFirstName("Alice");
 
         assertThat(result).hasSize(1);
@@ -149,8 +146,7 @@ class CustomerServiceImplTest {
     @Test
     void getByEmail_ShouldReturnMatchingCustomers() {
         when(repository.findByEmail("alice@example.com")).thenReturn(List.of(customerEntity));
-        // removed: transactionRepository stub — uses includeTransactions=false
-
+        
         List<CustomerDTO> result = service.getByEmail("alice@example.com");
 
         assertThat(result).hasSize(1);

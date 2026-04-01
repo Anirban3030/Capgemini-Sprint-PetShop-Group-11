@@ -31,7 +31,6 @@ public class PetFoodControllerTest {
     @InjectMocks
     private PetFoodController controller;
 
-    // All @NotBlank / @NotNull fields: name, brand, type, quantity, price
     private static final String VALID_JSON = "{\"name\":\"Premium Kibble\"," +
             "\"brand\":\"PetCo\"," +
             "\"type\":\"Dry\"," +
@@ -52,9 +51,9 @@ public class PetFoodControllerTest {
         f.setFoodId(1L);
         f.setName("Premium Kibble");
         f.setBrand("PetCo");
-        f.setType("Dry"); // added: @NotBlank
-        f.setQuantity(10); // added: @NotNull
-        f.setPrice(29.99); // added: @NotNull
+        f.setType("Dry"); 
+        f.setQuantity(10); 
+        f.setPrice(29.99); 
         return f;
     }
 

@@ -28,19 +28,17 @@ public class TransactionControllerTest {
 
     @Mock
     private TransactionService transactionService;
-    // removed: CustomerService mock — not used by TransactionController
+    
 
     @InjectMocks
     private TransactionController controller;
 
-    // All @NotNull / @NotBlank fields: customerId, petId, transactionDate, amount,
-    // transactionStatus
-    // transactionStatus @Pattern: must be exactly SUCCESS or FAILED
+    
     private static final String VALID_JSON = "{\"customerId\":1," +
             "\"petId\":1," +
-            "\"transactionDate\":\"2024-01-01\"," + // @NotNull @PastOrPresent
-            "\"amount\":100.00," + // @NotNull @DecimalMin
-            "\"transactionStatus\":\"SUCCESS\"}"; // fixed: was "COMPLETED", must be SUCCESS|FAILED
+            "\"transactionDate\":\"2024-01-01\"," + 
+            "\"amount\":100.00," + 
+            "\"transactionStatus\":\"SUCCESS\"}";  
 
     @BeforeEach
     void setUp() {
@@ -58,7 +56,7 @@ public class TransactionControllerTest {
         t.setPetId(1L);
         t.setTransactionDate(new Date());
         t.setAmount(100.00);
-        t.setTransactionStatus("SUCCESS"); // fixed: was "COMPLETED", must be SUCCESS|FAILED
+        t.setTransactionStatus("SUCCESS"); 
         return t;
     }
 
@@ -96,21 +94,21 @@ public class TransactionControllerTest {
     void patchTransaction() throws Exception {
         when(transactionService.patch(eq(1L), any())).thenReturn(sample());
         mockMvc.perform(patch("/transactions/1").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"transactionStatus\":\"FAILED\"}")) // fixed: was "CANCELLED", must be SUCCESS|FAILED
+                .content("{\"transactionStatus\":\"FAILED\"}")) 
                 .andExpect(status().isOk());
     }
 
     @Test
     void getCustomerTransactions() throws Exception {
         when(transactionService.getByCustomerId(1L)).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/transactions/customer/1")) // @PathVariable customerId
+        mockMvc.perform(get("/transactions/customer/1")) 
                 .andExpect(status().isOk());
     }
 
     @Test
     void searchByStatus() throws Exception {
         when(transactionService.getByStatus("SUCCESS")).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/transactions/search/status").param("status", "SUCCESS")) // fixed: was "COMPLETED"
+        mockMvc.perform(get("/transactions/search/status").param("status", "SUCCESS")) 
                 .andExpect(status().isOk());
     }
 

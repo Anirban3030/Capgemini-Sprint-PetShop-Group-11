@@ -30,7 +30,7 @@ public class SupplierControllerTest {
     @InjectMocks
     private SupplierController controller;
 
-    // All @NotBlank fields: name, contactPerson, phoneNumber, email
+    
     private static final String VALID_JSON = "{\"name\":\"Pet Supplies Inc\"," +
             "\"contactPerson\":\"Bob\"," +
             "\"phoneNumber\":\"1234567890\"," + // fixed: was missing @NotBlank phoneNumber
@@ -50,7 +50,7 @@ public class SupplierControllerTest {
         s.setSupplierId(1L);
         s.setName("Pet Supplies Inc");
         s.setContactPerson("Bob");
-        s.setPhoneNumber("1234567890"); // fixed: was missing
+        s.setPhoneNumber("1234567890"); 
         s.setEmail("bob@petsupplies.com");
         return s;
     }
@@ -103,16 +103,16 @@ public class SupplierControllerTest {
     @Test
     void searchContactPerson() throws Exception {
         when(service.getByContactPerson("Bob")).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/suppliers/search/contactPerson").param("contactPerson", "Bob")) // matches @RequestParam
-                                                                                              // contactPerson
+        mockMvc.perform(get("/suppliers/search/contactPerson").param("contactPerson", "Bob")) 
+                                                                                            
                 .andExpect(status().isOk());
     }
 
     @Test
     void searchPhoneNumber() throws Exception {
         when(service.getByPhoneNumber("1234567890")).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/suppliers/search/phone").param("phoneNumber", "1234567890")) // matches
-                                                                                           // @RequestParam("phoneNumber")
+        mockMvc.perform(get("/suppliers/search/phone").param("phoneNumber", "1234567890")) 
+                                                                                           
                 .andExpect(status().isOk());
     }
 
