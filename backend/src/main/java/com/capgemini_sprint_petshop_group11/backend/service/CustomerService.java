@@ -4,7 +4,6 @@ import com.capgemini_sprint_petshop_group11.backend.dto.CustomerDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import java.util.List;
 import java.util.Map;
-import org.springframework.data.domain.Page;
 
 public interface CustomerService {
     List<CustomerDTO> getAll();
@@ -27,5 +26,4 @@ public interface CustomerService {
 
     List<CustomerDTO> getByPhoneNumber(String phoneNumber);
 
-    Page<CustomerDTO> getPaginated(int page, int size, String sortField, String sortDir);
 }

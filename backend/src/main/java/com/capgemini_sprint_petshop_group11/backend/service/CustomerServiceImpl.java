@@ -1,23 +1,23 @@
 package com.capgemini_sprint_petshop_group11.backend.service;
 
+import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.CustomerDTO;
+import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Customer;
+import com.capgemini_sprint_petshop_group11.backend.entity.Address;
+import com.capgemini_sprint_petshop_group11.backend.exception.CustomerNotFoundException;
+import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.TransactionRepository;
-import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
 import lombok.RequiredArgsConstructor;
-import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
-import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
-import com.capgemini_sprint_petshop_group11.backend.entity.Address;
 
 @Service
 @Transactional
@@ -29,15 +29,15 @@ public class CustomerServiceImpl implements CustomerService {
     private final AddressRepository addressRepository;
 
     @Override
+    @Transactional(readOnly = true)
     public List<CustomerDTO> getAll() {
-        return repository.findAll().stream().map(this::mapToDTO).collect(Collectors.toList());
+        return repository.findAll().stream().map(entity -> mapToDTO(entity, false)).collect(Collectors.toList());
     }
 
     @Override
+    @Transactional(readOnly = true)
     public CustomerDTO getById(Long id) {
-        Customer entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found with id: " + id));
-        return mapToDTO(entity);
+        return mapToDTO(findCustomerOrThrow(id), true);
     }
 
     @Override
@@ -49,13 +49,12 @@ public class CustomerServiceImpl implements CustomerService {
             BeanUtils.copyProperties(dto.getAddress(), address);
             entity.setAddress(addressRepository.save(address));
         }
-        return mapToDTO(repository.save(entity));
+        return mapToDTO(repository.save(entity), false);
     }
 
     @Override
     public CustomerDTO update(Long id, CustomerDTO dto) {
-        Customer entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found with id: " + id));
+        Customer entity = findCustomerOrThrow(id);
         BeanUtils.copyProperties(dto, entity, "customerId");
         if (dto.getAddress() != null) {
             Address address = entity.getAddress();
@@ -67,13 +66,12 @@ public class CustomerServiceImpl implements CustomerService {
         } else {
             entity.setAddress(null);
         }
-        return mapToDTO(repository.save(entity));
+        return mapToDTO(repository.save(entity), false);
     }
 
     @Override
     public CustomerDTO patch(Long id, Map<String, Object> fields) {
-        Customer entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found with id: " + id));
+        Customer entity = findCustomerOrThrow(id);
         fields.forEach((key, value) -> {
             switch (key) {
                 case "firstName":
@@ -90,47 +88,44 @@ public class CustomerServiceImpl implements CustomerService {
                     break;
             }
         });
-        return mapToDTO(repository.save(entity));
+        return mapToDTO(repository.save(entity), false);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<TransactionDTO> getCustomerTransactions(Long id) {
-        getById(id);
+        findCustomerOrThrow(id);
         return transactionRepository.findByCustomerCustomerId(id).stream()
-                .map(t -> {
-                    TransactionDTO dto = new TransactionDTO();
-                    BeanUtils.copyProperties(t, dto);
-                    return dto;
-                }).collect(Collectors.toList());
+                .map(this::mapToTransactionDTO)
+                .collect(Collectors.toList());
     }
 
-    @Override
-    public List<CustomerDTO> getByFirstName(String firstName) {
-        return repository.findByFirstName(firstName).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     @Transactional(readOnly = true)
+     public List<CustomerDTO> getByFirstName(String firstName) {
+         return repository.findByFirstName(firstName.trim()).stream().map(entity -> mapToDTO(entity, false)).collect(Collectors.toList());
+     }
 
-    @Override
-    public List<CustomerDTO> getByLastName(String lastName) {
-        return repository.findByLastName(lastName).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     @Transactional(readOnly = true)
+     public List<CustomerDTO> getByLastName(String lastName) {
+         return repository.findByLastName(lastName.trim()).stream().map(entity -> mapToDTO(entity, false)).collect(Collectors.toList());
+     }
 
-    @Override
-    public List<CustomerDTO> getByEmail(String email) {
-        return repository.findByEmail(email).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     @Transactional(readOnly = true)
+     public List<CustomerDTO> getByEmail(String email) {
+         return repository.findByEmail(email.trim()).stream().map(entity -> mapToDTO(entity, false)).collect(Collectors.toList());
+     }
 
-    @Override
-    public List<CustomerDTO> getByPhoneNumber(String phoneNumber) {
-        return repository.findByPhoneNumber(phoneNumber).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     @Transactional(readOnly = true)
+     public List<CustomerDTO> getByPhoneNumber(String phoneNumber) {
+         return repository.findByPhoneNumber(phoneNumber.trim()).stream().map(entity -> mapToDTO(entity, false)).collect(Collectors.toList());
+     }
 
-    @Override
-    public Page<CustomerDTO> getPaginated(int page, int size, String sortField, String sortDir) {
-        Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortField).descending() : Sort.by(sortField).ascending();
-        return repository.findAll(PageRequest.of(page, size, sort)).map(this::mapToDTO);
-    }
 
-    private CustomerDTO mapToDTO(Customer entity) {
+    private CustomerDTO mapToDTO(Customer entity, boolean includeTransactions) {
         CustomerDTO dto = new CustomerDTO();
         BeanUtils.copyProperties(entity, dto);
         if (entity.getAddress() != null) {
@@ -138,12 +133,22 @@ public class CustomerServiceImpl implements CustomerService {
             BeanUtils.copyProperties(entity.getAddress(), addrDto);
             dto.setAddress(addrDto);
         }
-        dto.setTransactions(transactionRepository.findByCustomerCustomerId(entity.getCustomerId()).stream()
-                .map(t -> {
-                    TransactionDTO tdto = new TransactionDTO();
-                    BeanUtils.copyProperties(t, tdto);
-                    return tdto;
-                }).collect(Collectors.toList()));
+        if (includeTransactions) {
+            dto.setTransactions(transactionRepository.findByCustomerCustomerId(entity.getCustomerId()).stream()
+                    .map(this::mapToTransactionDTO)
+                    .collect(Collectors.toList()));
+        }
         return dto;
+    }
+
+    private TransactionDTO mapToTransactionDTO(com.capgemini_sprint_petshop_group11.backend.entity.Transaction transaction) {
+        TransactionDTO dto = new TransactionDTO();
+        BeanUtils.copyProperties(transaction, dto);
+        return dto;
+    }
+
+    private Customer findCustomerOrThrow(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new CustomerNotFoundException("Customer not found with id: " + id));
     }
 }

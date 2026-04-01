@@ -1,0 +1,34 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${entity.name} + ' — Endpoints'"></title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: topbar(${entity.name} + ' Endpoints')}"></div>
+
+<div class="container">
+  <a th:href="@{/member/{id}(id=${member.id})}" class="back-btn"
+     th:text="'← Back to ' + ${member.name}"></a>
+
+  <div class="page-header">
+    <h1 th:text="${entity.name}"></h1>
+    <p class="subtitle" th:text="${entity.endpoints.size()} + ' endpoints available — click one to execute'"></p>
+  </div>
+
+   <div class="endpoint-list">
+     <a th:each="ep : ${entity.endpoints}"
+        th:href="@{/member/{id}/entity/{eid}/endpoint/{epid}(id=${member.id}, eid=${entity.id}, epid=${ep.id})}"
+        class="endpoint-row-link">
+         <span th:class="'method-badge method-' + ${ep.method.toLowerCase()}"
+               th:text="${ep.method}"></span>
+       <span class="endpoint-name-col" th:text="${ep.name}"></span>
+       <span class="url-pattern" th:text="${ep.urlPattern}"></span>
+       <span class="member-arrow">→</span>
+     </a>
+   </div>
+</div>
+</body>
+</html>

@@ -3,6 +3,7 @@ package com.capgemini_sprint_petshop_group11.backend.entity;
 import jakarta.persistence.*;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
@@ -20,6 +21,7 @@ public class PetCategory {
     @Column(name = "category_id")
     private Long categoryId;
 
+    @Size(max=50)
     @Column(nullable = false, length = 50)
     private String name;
 

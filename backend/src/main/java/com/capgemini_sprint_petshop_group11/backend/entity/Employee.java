@@ -3,8 +3,12 @@ package com.capgemini_sprint_petshop_group11.backend.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @AllArgsConstructor
@@ -12,7 +16,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @Getter
 @Setter
 @EqualsAndHashCode
-@Builder
 @Entity
 @Table(name = "employees")
 public class Employee {
@@ -32,8 +35,8 @@ public class Employee {
     private String position;
 
     @Column(name = "hire_date")
-    @Temporal(TemporalType.DATE)
-    private Date hireDate;
+    private LocalDate hireDate;
+
 
     @Column(name = "phone_number", length = 20)
     private String phoneNumber;
@@ -41,11 +44,11 @@ public class Employee {
     @Column(length = 100)
     private String email;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "address_id")
     private Address address;
 
-    @ManyToMany(mappedBy = "employees")
+    @ManyToMany(mappedBy = "employees", fetch = FetchType.LAZY)
     @JsonIgnore
     private List<Pet> pets;
 }

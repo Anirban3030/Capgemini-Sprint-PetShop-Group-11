@@ -5,9 +5,9 @@ import com.capgemini_sprint_petshop_group11.backend.service.AddressService;
 
 import jakarta.validation.Valid;
 
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,18 +18,19 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/addresses")
 @CrossOrigin("*")
 @RequiredArgsConstructor
+@Validated
 public class AddressController {
 
     private final AddressService service;
 
     @GetMapping
-    public List<AddressDTO> getAll() {
-        return service.getAll();
+    public ResponseEntity<List<AddressDTO>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public AddressDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<AddressDTO> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
@@ -38,41 +39,32 @@ public class AddressController {
     }
 
     @PutMapping("/{id}")
-    public AddressDTO update(@PathVariable Long id, @Valid @RequestBody AddressDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<AddressDTO> update(@PathVariable Long id, @Valid @RequestBody AddressDTO dto) {
+        return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public AddressDTO patch(@PathVariable Long id, @Valid @RequestBody Map<String, Object> fields) {
-        return service.patch(id, fields);
+    public ResponseEntity<AddressDTO> patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+        return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/search/street")
-    public List<AddressDTO> getByStreet(@RequestParam String street) {
-        return service.getByStreet(street);
+    public ResponseEntity<List<AddressDTO>> getByStreet(@RequestParam String street) {
+        return ResponseEntity.ok(service.getByStreet(street));
     }
 
     @GetMapping("/search/city")
-    public List<AddressDTO> getByCity(@RequestParam String city) {
-        return service.getByCity(city);
+    public ResponseEntity<List<AddressDTO>> getByCity(@RequestParam String city) {
+        return ResponseEntity.ok(service.getByCity(city));
     }
 
     @GetMapping("/search/state")
-    public List<AddressDTO> getByState(@RequestParam String state) {
-        return service.getByState(state);
+    public ResponseEntity<List<AddressDTO>> getByState(@RequestParam String state) {
+        return ResponseEntity.ok(service.getByState(state));
     }
 
     @GetMapping("/search/zipcode")
-    public List<AddressDTO> getByZipCode(@RequestParam String zipcode) {
-        return service.getByZipCode(zipcode);
-    }
-
-    @GetMapping("/page")
-    public Page<AddressDTO> getPaginated(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "addressId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+    public ResponseEntity<List<AddressDTO>> getByZipCode(@RequestParam("zipCode") String zipCode) {
+        return ResponseEntity.ok(service.getByZipCode(zipCode));
     }
 }

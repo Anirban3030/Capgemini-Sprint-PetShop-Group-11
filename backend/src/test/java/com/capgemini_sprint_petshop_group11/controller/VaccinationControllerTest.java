@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import java.util.List;
 
@@ -29,15 +30,27 @@ public class VaccinationControllerTest {
     @InjectMocks
     private VaccinationController controller;
 
+    // All @NotBlank / @NotNull fields: name, description, price, available
+    private static final String VALID_JSON = "{\"name\":\"Rabies\"," +
+            "\"description\":\"Vaccine for rabies\"," + // fixed: was missing @NotBlank description
+            "\"price\":49.99," + // fixed: was missing @NotNull price
+            "\"available\":true}";
+
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
+        validator.afterPropertiesSet();
+        mockMvc = MockMvcBuilders.standaloneSetup(controller)
+                .setValidator(validator)
+                .build();
     }
 
     private VaccinationDTO sample() {
         VaccinationDTO v = new VaccinationDTO();
         v.setVaccinationId(1L);
         v.setName("Rabies");
+        v.setDescription("Vaccine for rabies"); // fixed: was missing
+        v.setPrice(49.99); // fixed: was missing
         v.setAvailable(true);
         return v;
     }
@@ -49,11 +62,27 @@ public class VaccinationControllerTest {
     }
 
     @Test
+    void getById() throws Exception {
+        when(service.getById(1L)).thenReturn(sample());
+        mockMvc.perform(get("/vaccinations/1")).andExpect(status().isOk());
+    }
+
+    @Test
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
-        mockMvc.perform(post("/vaccinations").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"name\":\"Rabies\",\"available\":true}"))
+        mockMvc.perform(post("/vaccinations")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
                 .andExpect(status().isCreated());
+    }
+
+    @Test
+    void update() throws Exception {
+        when(service.update(eq(1L), any())).thenReturn(sample());
+        mockMvc.perform(put("/vaccinations/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
+                .andExpect(status().isOk());
     }
 
     @Test

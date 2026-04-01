@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import java.util.List;
 
@@ -29,9 +30,19 @@ public class SupplierControllerTest {
     @InjectMocks
     private SupplierController controller;
 
+    // All @NotBlank fields: name, contactPerson, phoneNumber, email
+    private static final String VALID_JSON = "{\"name\":\"Pet Supplies Inc\"," +
+            "\"contactPerson\":\"Bob\"," +
+            "\"phoneNumber\":\"1234567890\"," + // fixed: was missing @NotBlank phoneNumber
+            "\"email\":\"bob@petsupplies.com\"}";
+
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
+        validator.afterPropertiesSet();
+        mockMvc = MockMvcBuilders.standaloneSetup(controller)
+                .setValidator(validator)
+                .build();
     }
 
     private SupplierDTO sample() {
@@ -39,6 +50,7 @@ public class SupplierControllerTest {
         s.setSupplierId(1L);
         s.setName("Pet Supplies Inc");
         s.setContactPerson("Bob");
+        s.setPhoneNumber("1234567890"); // fixed: was missing
         s.setEmail("bob@petsupplies.com");
         return s;
     }
@@ -58,9 +70,19 @@ public class SupplierControllerTest {
     @Test
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
-        mockMvc.perform(post("/suppliers").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"name\":\"Pet Supplies Inc\",\"contactPerson\":\"Bob\",\"email\":\"bob@petsupplies.com\"}"))
+        mockMvc.perform(post("/suppliers")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
                 .andExpect(status().isCreated());
+    }
+
+    @Test
+    void update() throws Exception {
+        when(service.update(eq(1L), any())).thenReturn(sample());
+        mockMvc.perform(put("/suppliers/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -75,6 +97,22 @@ public class SupplierControllerTest {
     void searchName() throws Exception {
         when(service.getByName("Pet Supplies Inc")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/suppliers/search/name").param("name", "Pet Supplies Inc"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void searchContactPerson() throws Exception {
+        when(service.getByContactPerson("Bob")).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/suppliers/search/contactPerson").param("contactPerson", "Bob")) // matches @RequestParam
+                                                                                              // contactPerson
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void searchPhoneNumber() throws Exception {
+        when(service.getByPhoneNumber("1234567890")).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/suppliers/search/phone").param("phoneNumber", "1234567890")) // matches
+                                                                                           // @RequestParam("phoneNumber")
                 .andExpect(status().isOk());
     }
 

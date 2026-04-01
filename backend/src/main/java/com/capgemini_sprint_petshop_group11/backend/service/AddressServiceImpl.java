@@ -2,11 +2,9 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Address;
+import com.capgemini_sprint_petshop_group11.backend.exception.AddressNotFoundException;
 import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -29,7 +27,7 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public AddressDTO getById(Long id) {
         Address entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Address not found with id: " + id));
+                .orElseThrow(() -> new AddressNotFoundException("Address not found with id: " + id));
         return mapToDTO(entity);
     }
 
@@ -43,7 +41,7 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public AddressDTO update(Long id, AddressDTO dto) {
         Address entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Address not found with id: " + id));
+                .orElseThrow(() -> new AddressNotFoundException("Address not found with id: " + id));
         BeanUtils.copyProperties(dto, entity, "addressId");
         return mapToDTO(repository.save(entity));
     }
@@ -51,7 +49,7 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public AddressDTO patch(Long id, Map<String, Object> fields) {
         Address entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Address not found with id: " + id));
+                .orElseThrow(() -> new AddressNotFoundException("Address not found with id: " + id));
         fields.forEach((key, value) -> {
             switch (key) {
                 case "street":
@@ -71,31 +69,26 @@ public class AddressServiceImpl implements AddressService {
         return mapToDTO(repository.save(entity));
     }
 
-    @Override
-    public List<AddressDTO> getByStreet(String street) {
-        return repository.findByStreet(street).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     public List<AddressDTO> getByStreet(String street) {
+         return repository.findByStreet(street.trim()).stream().map(this::mapToDTO).collect(Collectors.toList());
+     }
 
-    @Override
-    public List<AddressDTO> getByCity(String city) {
-        return repository.findByCity(city).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     public List<AddressDTO> getByCity(String city) {
+         return repository.findByCity(city.trim()).stream().map(this::mapToDTO).collect(Collectors.toList());
+     }
 
-    @Override
-    public List<AddressDTO> getByState(String state) {
-        return repository.findByState(state).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     public List<AddressDTO> getByState(String state) {
+         return repository.findByState(state.trim()).stream().map(this::mapToDTO).collect(Collectors.toList());
+     }
 
-    @Override
-    public List<AddressDTO> getByZipCode(String zipCode) {
-        return repository.findByZipCode(zipCode).stream().map(this::mapToDTO).collect(Collectors.toList());
-    }
+     @Override
+     public List<AddressDTO> getByZipCode(String zipCode) {
+         return repository.findByZipCode(zipCode.trim()).stream().map(this::mapToDTO).collect(Collectors.toList());
+     }
 
-    @Override
-    public Page<AddressDTO> getPaginated(int page, int size, String sortField, String sortDir) {
-        Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortField).descending() : Sort.by(sortField).ascending();
-        return repository.findAll(PageRequest.of(page, size, sort)).map(this::mapToDTO);
-    }
 
     private AddressDTO mapToDTO(Address entity) {
         AddressDTO dto = new AddressDTO();

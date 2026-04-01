@@ -3,7 +3,6 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 import com.capgemini_sprint_petshop_group11.backend.dto.EmployeeDTO;
 import java.util.List;
 import java.util.Map;
-import org.springframework.data.domain.Page;
 
 public interface EmployeeService {
     List<EmployeeDTO> getAll();
@@ -32,5 +31,4 @@ public interface EmployeeService {
 
     List<EmployeeDTO> getByAddressZipCode(String zipCode);
 
-    Page<EmployeeDTO> getPaginated(int page, int size, String sortField, String sortDir);
 }

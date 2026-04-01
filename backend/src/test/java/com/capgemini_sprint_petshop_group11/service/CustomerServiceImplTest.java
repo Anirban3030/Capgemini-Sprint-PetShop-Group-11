@@ -2,7 +2,6 @@ package com.capgemini_sprint_petshop_group11.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.CustomerDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Customer;
-import com.capgemini_sprint_petshop_group11.backend.entity.Transaction;
 import com.capgemini_sprint_petshop_group11.backend.repository.AddressRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.CustomerRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.TransactionRepository;
@@ -22,7 +21,6 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -63,18 +61,21 @@ class CustomerServiceImplTest {
     @Test
     void getAll_ShouldReturnListOfCustomers() {
         when(repository.findAll()).thenReturn(List.of(customerEntity));
-        when(transactionRepository.findByCustomerCustomerId(anyLong())).thenReturn(Collections.emptyList());
+        // removed: transactionRepository stub — getAll uses includeTransactions=false,
+        // never calls it
 
         List<CustomerDTO> result = service.getAll();
 
         assertThat(result).isNotNull().hasSize(1);
         assertThat(result.get(0).getFirstName()).isEqualTo("Alice");
         verify(repository, times(1)).findAll();
+        verifyNoInteractions(transactionRepository); // confirms no transaction calls in getAll
     }
 
     @Test
     void getById_ShouldReturnCustomer_WhenFound() {
         when(repository.findById(1L)).thenReturn(Optional.of(customerEntity));
+        // getById uses includeTransactions=true, so this stub IS needed
         when(transactionRepository.findByCustomerCustomerId(1L)).thenReturn(Collections.emptyList());
 
         CustomerDTO result = service.getById(1L);
@@ -82,6 +83,7 @@ class CustomerServiceImplTest {
         assertThat(result).isNotNull();
         assertThat(result.getCustomerId()).isEqualTo(1L);
         assertThat(result.getEmail()).isEqualTo("alice@example.com");
+        verify(transactionRepository).findByCustomerCustomerId(1L);
     }
 
     @Test
@@ -95,13 +97,15 @@ class CustomerServiceImplTest {
     @Test
     void create_ShouldSaveAndReturnCustomer() {
         when(repository.save(any(Customer.class))).thenReturn(customerEntity);
-        when(transactionRepository.findByCustomerCustomerId(any())).thenReturn(Collections.emptyList());
+        // removed: transactionRepository stub — create uses includeTransactions=false,
+        // never calls it
 
         CustomerDTO result = service.create(customerDTO);
 
         assertThat(result).isNotNull();
         assertThat(result.getFirstName()).isEqualTo("Alice");
         verify(repository).save(any(Customer.class));
+        verifyNoInteractions(transactionRepository);
     }
 
     @Test
@@ -119,34 +123,71 @@ class CustomerServiceImplTest {
 
         when(repository.findById(1L)).thenReturn(Optional.of(customerEntity));
         when(repository.save(any(Customer.class))).thenReturn(updatedEntity);
-        when(transactionRepository.findByCustomerCustomerId(any())).thenReturn(Collections.emptyList());
+        // removed: transactionRepository stub — update uses includeTransactions=false,
+        // never calls it
 
         CustomerDTO result = service.update(1L, updatedDTO);
 
         assertThat(result.getFirstName()).isEqualTo("Bob");
         verify(repository).findById(1L);
         verify(repository).save(any(Customer.class));
+        verifyNoInteractions(transactionRepository);
     }
 
     @Test
     void getByFirstName_ShouldReturnMatchingCustomers() {
         when(repository.findByFirstName("Alice")).thenReturn(List.of(customerEntity));
-        when(transactionRepository.findByCustomerCustomerId(anyLong())).thenReturn(Collections.emptyList());
+        // removed: transactionRepository stub — uses includeTransactions=false
 
         List<CustomerDTO> result = service.getByFirstName("Alice");
 
         assertThat(result).hasSize(1);
         assertThat(result.get(0).getFirstName()).isEqualTo("Alice");
+        verifyNoInteractions(transactionRepository);
     }
 
     @Test
     void getByEmail_ShouldReturnMatchingCustomers() {
         when(repository.findByEmail("alice@example.com")).thenReturn(List.of(customerEntity));
-        when(transactionRepository.findByCustomerCustomerId(anyLong())).thenReturn(Collections.emptyList());
+        // removed: transactionRepository stub — uses includeTransactions=false
 
         List<CustomerDTO> result = service.getByEmail("alice@example.com");
 
         assertThat(result).hasSize(1);
         assertThat(result.get(0).getEmail()).isEqualTo("alice@example.com");
+        verifyNoInteractions(transactionRepository);
+    }
+
+    @Test
+    void getCustomerTransactions_ShouldReturnTransactions() {
+        when(repository.findById(1L)).thenReturn(Optional.of(customerEntity));
+        when(transactionRepository.findByCustomerCustomerId(1L)).thenReturn(Collections.emptyList());
+
+        List<?> result = service.getCustomerTransactions(1L);
+
+        assertThat(result).isNotNull().isEmpty();
+        verify(transactionRepository).findByCustomerCustomerId(1L);
+    }
+
+    @Test
+    void getByLastName_ShouldReturnMatchingCustomers() {
+        when(repository.findByLastName("Johnson")).thenReturn(List.of(customerEntity));
+
+        List<CustomerDTO> result = service.getByLastName("Johnson");
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).getLastName()).isEqualTo("Johnson");
+        verifyNoInteractions(transactionRepository);
+    }
+
+    @Test
+    void getByPhoneNumber_ShouldReturnMatchingCustomers() {
+        when(repository.findByPhoneNumber("555-9876")).thenReturn(List.of(customerEntity));
+
+        List<CustomerDTO> result = service.getByPhoneNumber("555-9876");
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).getPhoneNumber()).isEqualTo("555-9876");
+        verifyNoInteractions(transactionRepository);
     }
 }

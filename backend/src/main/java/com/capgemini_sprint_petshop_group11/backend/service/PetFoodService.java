@@ -3,7 +3,6 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 import com.capgemini_sprint_petshop_group11.backend.dto.PetFoodDTO;
 import java.util.List;
 import java.util.Map;
-import org.springframework.data.domain.Page;
 
 public interface PetFoodService {
     List<PetFoodDTO> getAll();
@@ -15,5 +14,4 @@ public interface PetFoodService {
     List<PetFoodDTO> getByBrand(String brand);
     List<PetFoodDTO> getByType(String type);
     List<PetFoodDTO> getByQuantity(Integer quantity);
-    Page<PetFoodDTO> getPaginated(int page, int size, String sortField, String sortDir);
 }

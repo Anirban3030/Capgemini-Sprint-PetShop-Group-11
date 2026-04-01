@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="topbar(subtitle)">
+    <div class="topbar">
+        <a href="/" class="topbar-logo">
+            <span class="logo-icon">🐾</span>
+            <span>PetShop API</span>
+        </a>
+        <span class="topbar-badge" th:text="${subtitle}"></span>
+    </div>
+</div>
+</body>
+</html>

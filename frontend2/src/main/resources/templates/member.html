@@ -1,0 +1,41 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${member.name} + ' — PetShop API'"></title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: topbar('Member — ' + ${member.name})}"></div>
+
+<div class="container">
+  <a href="/" class="back-btn">← Back to members</a>
+
+  <div class="member-hero">
+    <div class="member-hero-photo">
+      <img th:src="${member.imageUrl}" th:alt="${member.name}"/>
+    </div>
+    <div class="member-hero-info">
+      <div class="member-hero-name" th:text="${member.name}"></div>
+      <div class="member-hero-badges">
+        <span class="superset-badge" th:text="'ID: ' + ${member.supersetId}"></span>
+        <span class="entity-badge" th:text="${member.email}"></span>
+        <span class="entity-badge" th:text="${member.subtitle}"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Assigned Entities</div>
+
+  <div class="card-grid">
+    <a th:each="ent : ${member.assignedEntities}"
+       th:href="@{/member/{id}/entity/{eid}(id=${member.id}, eid=${ent.id})}"
+       class="entity-card">
+      <div class="entity-card-title" th:text="${ent.name}"></div>
+      <div class="entity-card-subtitle" th:text="${ent.endpoints.size()} + ' endpoints available'"></div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

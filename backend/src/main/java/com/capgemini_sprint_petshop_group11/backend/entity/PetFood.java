@@ -1,6 +1,7 @@
 package com.capgemini_sprint_petshop_group11.backend.entity;
 
 import jakarta.persistence.*;
+
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
@@ -28,9 +29,10 @@ public class PetFood {
     private String type;
 
     private Integer quantity;
+
     private Double price;
 
-    @ManyToMany(mappedBy = "petFoods")
+    @ManyToMany(mappedBy = "petFoods", fetch = FetchType.LAZY)
     @JsonIgnore
     private List<Pet> pets;
 }

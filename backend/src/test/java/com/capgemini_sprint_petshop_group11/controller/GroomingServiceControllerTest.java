@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import java.util.List;
 
@@ -29,15 +30,26 @@ public class GroomingServiceControllerTest {
     @InjectMocks
     private GroomingServiceController controller;
 
+    // All @NotBlank / @NotNull fields: name, description, price, available
+    private static final String VALID_JSON = "{\"name\":\"Bath\"," +
+            "\"description\":\"Full bath service\"," +
+            "\"price\":30.0," +
+            "\"available\":true}";
+
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
+        validator.afterPropertiesSet();
+        mockMvc = MockMvcBuilders.standaloneSetup(controller)
+                .setValidator(validator)
+                .build();
     }
 
     private GroomingServiceDTO sample() {
         GroomingServiceDTO g = new GroomingServiceDTO();
         g.setServiceId(1L);
         g.setName("Bath");
+        g.setDescription("Full bath service");
         g.setPrice(30.0);
         g.setAvailable(true);
         return g;
@@ -50,11 +62,27 @@ public class GroomingServiceControllerTest {
     }
 
     @Test
+    void getById() throws Exception {
+        when(service.getById(1L)).thenReturn(sample());
+        mockMvc.perform(get("/grooming-services/1")).andExpect(status().isOk());
+    }
+
+    @Test
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
-        mockMvc.perform(post("/grooming-services").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"name\":\"Bath\",\"price\":30.0,\"available\":true}"))
+        mockMvc.perform(post("/grooming-services")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
                 .andExpect(status().isCreated());
+    }
+
+    @Test
+    void update() throws Exception {
+        when(service.update(eq(1L), any())).thenReturn(sample());
+        mockMvc.perform(put("/grooming-services/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -73,9 +101,19 @@ public class GroomingServiceControllerTest {
     }
 
     @Test
+    void searchPrice() throws Exception {
+        when(service.getByPrice(30.0)).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/grooming-services/search/price").param("price", "30.0")) // matches @RequestParam Double
+                                                                                       // price
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void searchAvailability() throws Exception {
         when(service.getByAvailability(true)).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/grooming-services/search/availability").param("available", "true"))
+        mockMvc.perform(get("/grooming-services/search/availability").param("available", "true")) // matches
+                                                                                                  // @RequestParam
+                                                                                                  // Boolean available
                 .andExpect(status().isOk());
     }
 }

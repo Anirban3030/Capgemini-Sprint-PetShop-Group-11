@@ -1,0 +1,50 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PetShop API Explorer</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: topbar('API Explorer — Group 11')}"></div>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Team Members</h1>
+    <p class="subtitle">Select a member to explore their assigned API endpoints</p>
+  </div>
+
+  <!--  ROW 1 — first 3 members  -->
+  <div class="member-grid-top">
+    <th:block th:each="member, iter : ${members}" th:if="${iter.index < 3}">
+      <a th:href="@{/member/{id}(id=${member.id})}" class="member-card">
+        <img class="member-card-avatar"
+             th:src="${member.imageUrl}"
+             th:alt="${member.name}"/>
+        <div class="member-card-name" th:text="${member.name}"></div>
+        <div class="member-card-role" th:text="${member.subtitle}"></div>
+        <div class="member-card-id"   th:text="'ID: ' + ${member.supersetId}"></div>
+        <div class="member-card-cta">→</div>
+      </a>
+    </th:block>
+  </div>
+
+  <!--  ROW 2 — remaining members (4th and 5th), centred inside a 3-col grid  -->
+  <div class="member-grid-bottom">
+    <th:block th:each="member, iter : ${members}" th:if="${iter.index >= 3}">
+      <a th:href="@{/member/{id}(id=${member.id})}" class="member-card">
+        <img class="member-card-avatar"
+             th:src="${member.imageUrl}"
+             th:alt="${member.name}"/>
+        <div class="member-card-name" th:text="${member.name}"></div>
+        <div class="member-card-role" th:text="${member.subtitle}"></div>
+        <div class="member-card-id"   th:text="'ID: ' + ${member.supersetId}"></div>
+        <div class="member-card-cta">→</div>
+      </a>
+    </th:block>
+  </div>
+
+</div>
+</body>
+</html>

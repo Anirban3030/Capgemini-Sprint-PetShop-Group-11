@@ -5,9 +5,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,10 +13,13 @@ import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.Pet;
 import com.capgemini_sprint_petshop_group11.backend.entity.PetCategory;
+import com.capgemini_sprint_petshop_group11.backend.exception.PetCategoryNotFoundException;
+import com.capgemini_sprint_petshop_group11.backend.exception.PetNotFoundException;
 import com.capgemini_sprint_petshop_group11.backend.repository.PetCategoryRepository;
 import com.capgemini_sprint_petshop_group11.backend.repository.PetRepository;
 
 import lombok.RequiredArgsConstructor;
+
 
 @Service
 @Transactional
@@ -36,7 +36,7 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public PetDTO getById(Long id) {
-        Pet entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Pet not found with id: " + id));
+        Pet entity = repository.findById(id).orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id));
         return mapToDTO(entity);
     }
 
@@ -53,7 +53,7 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public PetDTO update(Long id, PetDTO dto) {
-        Pet entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Pet not found with id: " + id));
+        Pet entity = repository.findById(id).orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id));
         BeanUtils.copyProperties(dto, entity, "petId");
         if (dto.getCategoryId() != null) {
             PetCategory category = categoryRepository.findById(dto.getCategoryId()).orElse(null);
@@ -66,7 +66,7 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public PetDTO patch(Long id, Map<String, Object> fields) {
-        Pet entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Pet not found with id: " + id));
+        Pet entity = repository.findById(id).orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id));
         fields.forEach((key, value) -> {
             switch (key) {
                 case "name":
@@ -94,7 +94,7 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public PetDTO updatePetPrice(Long id, Double price) {
-        Pet entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Pet not found with id: " + id));
+        Pet entity = repository.findById(id).orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id));
         entity.setPrice(price);
         return mapToDTO(repository.save(entity));
     }
@@ -116,7 +116,7 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public List<GroomingServiceDTO> getPetGroomingServices(Long id) {
-        Pet entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Pet not found with id: " + id));
+        Pet entity = repository.findById(id).orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id));
         return entity.getGroomingServices().stream().map(s -> {
             GroomingServiceDTO dto = new GroomingServiceDTO();
             BeanUtils.copyProperties(s, dto);
@@ -126,7 +126,7 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public List<VaccinationDTO> getPetVaccinations(Long id) {
-        Pet entity = repository.findById(id).orElseThrow(() -> new RuntimeException("Pet not found with id: " + id));
+        Pet entity = repository.findById(id).orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id));
         return entity.getVaccinations().stream().map(v -> {
             VaccinationDTO dto = new VaccinationDTO();
             BeanUtils.copyProperties(v, dto);
@@ -134,11 +134,6 @@ public class PetServiceImpl implements PetService {
         }).collect(Collectors.toList());
     }
 
-    @Override
-    public Page<PetDTO> getPaginated(int page, int size, String sortField, String sortDir) {
-        Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortField).descending() : Sort.by(sortField).ascending();
-        return repository.findAll(PageRequest.of(page, size, sort)).map(this::mapToDTO);
-    }
 
     private PetDTO mapToDTO(Pet entity) {
         PetDTO dto = new PetDTO();

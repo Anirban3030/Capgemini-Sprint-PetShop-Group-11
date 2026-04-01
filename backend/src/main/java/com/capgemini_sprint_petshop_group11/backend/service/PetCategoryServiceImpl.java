@@ -5,14 +5,12 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetCategoryDTO;
 import com.capgemini_sprint_petshop_group11.backend.entity.PetCategory;
+import com.capgemini_sprint_petshop_group11.backend.exception.PetCategoryNotFoundException;
 import com.capgemini_sprint_petshop_group11.backend.repository.PetCategoryRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -32,7 +30,7 @@ public class PetCategoryServiceImpl implements PetCategoryService {
     @Override
     public PetCategoryDTO getById(Long id) {
         PetCategory entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("PetCategory not found with id: " + id));
+                .orElseThrow(() -> new PetCategoryNotFoundException("PetCategory not found with id: " + id));
         return mapToDTO(entity);
     }
 
@@ -46,7 +44,7 @@ public class PetCategoryServiceImpl implements PetCategoryService {
     @Override
     public PetCategoryDTO update(Long id, PetCategoryDTO dto) {
         PetCategory entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("PetCategory not found with id: " + id));
+                .orElseThrow(() -> new PetCategoryNotFoundException("PetCategory not found with id: " + id));
         BeanUtils.copyProperties(dto, entity, "categoryId");
         return mapToDTO(repository.save(entity));
     }
@@ -54,7 +52,7 @@ public class PetCategoryServiceImpl implements PetCategoryService {
     @Override
     public PetCategoryDTO patch(Long id, Map<String, Object> fields) {
         PetCategory entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("PetCategory not found with id: " + id));
+                .orElseThrow(() -> new PetCategoryNotFoundException("PetCategory not found with id: " + id));
         fields.forEach((key, value) -> {
             switch (key) {
                 case "name":
@@ -65,17 +63,6 @@ public class PetCategoryServiceImpl implements PetCategoryService {
         return mapToDTO(repository.save(entity));
     }
 
-    @Override
-    public Page<PetCategoryDTO> getPaginated(int page, int size, String sortField, String sortDir,
-            String filterField, String filterOp, String filterValue) {
-        Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortField).descending() : Sort.by(sortField).ascending();
-        if (filterField != null && !filterField.isBlank() && filterValue != null && !filterValue.isBlank()) {
-            org.springframework.data.jpa.domain.Specification<PetCategory> spec = new com.capgemini_sprint_petshop_group11.backend.repository.GenericSpecification<PetCategory>(
-                    filterField, filterOp, filterValue);
-            return repository.findAll(spec, PageRequest.of(page, size, sort)).map(this::mapToDTO);
-        }
-        return repository.findAll(PageRequest.of(page, size, sort)).map(this::mapToDTO);
-    }
 
     private PetCategoryDTO mapToDTO(PetCategory entity) {
         PetCategoryDTO dto = new PetCategoryDTO();

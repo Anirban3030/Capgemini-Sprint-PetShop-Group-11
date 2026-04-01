@@ -106,7 +106,7 @@ public class AddressControllerTest {
     @Test
     void searchZipcode() throws Exception {
         when(service.getByZipCode("62704")).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/addresses/search/zipcode").param("zipcode", "62704"))
+        mockMvc.perform(get("/addresses/search/zipcode").param("zipCode", "62704")) // fixed: "zipcode" → "zipCode"
                 .andExpect(status().isOk());
     }
 }

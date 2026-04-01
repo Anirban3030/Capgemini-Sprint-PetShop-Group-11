@@ -1,14 +1,17 @@
 package com.capgemini_sprint_petshop_group11.backend.service;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
+import com.capgemini_sprint_petshop_group11.backend.entity.Customer;
+import com.capgemini_sprint_petshop_group11.backend.entity.Pet;
 import com.capgemini_sprint_petshop_group11.backend.entity.Transaction;
+import com.capgemini_sprint_petshop_group11.backend.exception.CustomerNotFoundException;
+import com.capgemini_sprint_petshop_group11.backend.exception.PetNotFoundException;
+import com.capgemini_sprint_petshop_group11.backend.exception.TransactionNotFoundException;
 import com.capgemini_sprint_petshop_group11.backend.repository.TransactionRepository;
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.*;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
@@ -32,7 +35,7 @@ public class TransactionServiceImpl implements TransactionService {
     @Override
     public TransactionDTO getById(Long id) {
         Transaction entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Transaction not found with id: " + id));
+                .orElseThrow(() -> new TransactionNotFoundException("Transaction not found with id: " + id));
         return mapToDTO(entity);
     }
 
@@ -52,7 +55,7 @@ public class TransactionServiceImpl implements TransactionService {
     @Override
     public TransactionDTO update(Long id, TransactionDTO dto) {
         Transaction entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Transaction not found with id: " + id));
+                .orElseThrow(() -> new TransactionNotFoundException("Transaction not found with id: " + id));
         BeanUtils.copyProperties(dto, entity, "transactionId");
         if (dto.getCustomerId() != null) {
             entity.setCustomer(customerRepository.findById(dto.getCustomerId()).orElse(null));
@@ -70,7 +73,7 @@ public class TransactionServiceImpl implements TransactionService {
     @Override
     public TransactionDTO patch(Long id, Map<String, Object> fields) {
         Transaction entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Transaction not found with id: " + id));
+                .orElseThrow(() -> new TransactionNotFoundException("Transaction not found with id: " + id));
         fields.forEach((key, value) -> {
             switch (key) {
                 case "transactionStatus":
@@ -87,6 +90,11 @@ public class TransactionServiceImpl implements TransactionService {
     @Override
     public List<TransactionDTO> getByStatus(String status) {
         return repository.findByTransactionStatus(status).stream().map(this::mapToDTO).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<TransactionDTO> getByCustomerId(Long customerId) {
+        return repository.findByCustomerCustomerId(customerId).stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
     @Override
@@ -147,11 +155,6 @@ public class TransactionServiceImpl implements TransactionService {
                 }).collect(Collectors.toList());
     }
 
-    @Override
-    public Page<TransactionDTO> getPaginated(int page, int size, String sortField, String sortDir) {
-        Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortField).descending() : Sort.by(sortField).ascending();
-        return repository.findAll(PageRequest.of(page, size, sort)).map(this::mapToDTO);
-    }
 
     private TransactionDTO mapToDTO(Transaction entity) {
         TransactionDTO dto = new TransactionDTO();

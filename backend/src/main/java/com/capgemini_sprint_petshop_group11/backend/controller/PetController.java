@@ -3,7 +3,12 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.data.domain.Page;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -26,69 +31,62 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/pets")
 @CrossOrigin("*")
 @RequiredArgsConstructor
+@Validated
 public class PetController {
 
     private final PetService service;
 
     @GetMapping
-    public List<PetDTO> getAll() {
-        return service.getAll();
+    public ResponseEntity<List<PetDTO>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public PetDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<PetDTO> getById(@PathVariable @Min(1) Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<PetDTO> create(@RequestBody PetDTO dto) {
+    public ResponseEntity<PetDTO> create(@Valid @RequestBody PetDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public PetDTO update(@PathVariable Long id, @RequestBody PetDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<PetDTO> update(@PathVariable @Min(1) Long id, @Valid @RequestBody PetDTO dto) {
+        return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public PetDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
-        return service.patch(id, fields);
+    public ResponseEntity<PetDTO> patch(@PathVariable @Min(1) Long id, @RequestBody Map<String, Object> fields) {
+        return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/category/{name}")
-    public List<PetDTO> getPetsByCategory(@PathVariable String name) {
-        return service.getPetsByCategory(name);
+    public ResponseEntity<List<PetDTO>> getPetsByCategory(@PathVariable @NotBlank String name) {
+        return ResponseEntity.ok(service.getPetsByCategory(name));
     }
 
     @GetMapping("/search/breed")
-    public List<PetDTO> getPetsByBreed(@RequestParam String breed) {
-        return service.getPetsByBreed(breed);
+    public ResponseEntity<List<PetDTO>> getPetsByBreed(@RequestParam @NotBlank String breed) {
+        return ResponseEntity.ok(service.getPetsByBreed(breed));
     }
 
     @GetMapping("/search/age")
-    public List<PetDTO> getPetsByAge(@RequestParam Integer age) {
-        return service.getPetsByAge(age);
+    public ResponseEntity<List<PetDTO>> getPetsByAge(@RequestParam @Min(0) @Max(30) Integer age) {
+        return ResponseEntity.ok(service.getPetsByAge(age));
     }
 
     @PatchMapping("/{id}/price")
-    public PetDTO updatePetPrice(@PathVariable Long id, @RequestBody Map<String, Double> payload) {
+    public ResponseEntity<PetDTO> updatePetPrice(@PathVariable @Min(1) Long id,
+            @RequestBody Map<String, Double> payload) {
         Double newPrice = payload.get("price");
-        return service.updatePetPrice(id, newPrice);
+        return ResponseEntity.ok(service.updatePetPrice(id, newPrice));
     }
 
     @GetMapping("/{id}/services")
-    public Map<String, Object> getPetServices(@PathVariable Long id) {
-        return Map.of(
+    public ResponseEntity<Map<String, Object>> getPetServices(@PathVariable @Min(1) Long id) {
+        return ResponseEntity.ok(Map.of(
                 "grooming", service.getPetGroomingServices(id),
-                "vaccinations", service.getPetVaccinations(id));
-    }
-
-    @GetMapping("/page")
-    public Page<PetDTO> getPaginated(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "petId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+                "vaccinations", service.getPetVaccinations(id)));
     }
 }

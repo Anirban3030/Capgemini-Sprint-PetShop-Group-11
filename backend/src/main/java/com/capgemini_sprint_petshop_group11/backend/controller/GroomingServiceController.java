@@ -3,9 +3,13 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.data.domain.Page;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -26,6 +30,7 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/grooming-services")
 @CrossOrigin("*")
 @RequiredArgsConstructor
+@Validated
 public class GroomingServiceController {
 
     private final GroomingServiceService service;
@@ -36,27 +41,28 @@ public class GroomingServiceController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<GroomingServiceDTO> getById(@PathVariable Long id) {
+    public ResponseEntity<GroomingServiceDTO> getById(@PathVariable @Min(1) Long id) {
         return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<GroomingServiceDTO> create(@RequestBody GroomingServiceDTO dto) {
+    public ResponseEntity<GroomingServiceDTO> create(@Valid @RequestBody GroomingServiceDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<GroomingServiceDTO> update(@PathVariable Long id, @RequestBody GroomingServiceDTO dto) {
+    public ResponseEntity<GroomingServiceDTO> update(@PathVariable @Min(1) Long id,
+            @Valid @RequestBody GroomingServiceDTO dto) {
         return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<GroomingServiceDTO> patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+    public ResponseEntity<GroomingServiceDTO> patch(@PathVariable @Min(1) Long id, @RequestBody Map<String, Object> fields) {
         return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/search/name")
-    public ResponseEntity<List<GroomingServiceDTO>> getByName(@RequestParam String name) {
+    public ResponseEntity<List<GroomingServiceDTO>> getByName(@RequestParam @NotBlank String name) {
         return ResponseEntity.ok(service.getByName(name));
     }
 
@@ -68,18 +74,5 @@ public class GroomingServiceController {
     @GetMapping("/search/availability")
     public ResponseEntity<List<GroomingServiceDTO>> getByAvailability(@RequestParam Boolean available) {
         return ResponseEntity.ok(service.getByAvailability(available));
-    }
-
-    @GetMapping("/page")
-    public ResponseEntity<Page<GroomingServiceDTO>> getPaginated(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "serviceId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir,
-            @RequestParam(required = false) String filterField,
-            @RequestParam(required = false, defaultValue = "eq") String filterOp,
-            @RequestParam(required = false) String filterValue) {
-        return ResponseEntity
-                .ok(service.getPaginated(page, size, sortField, sortDir, filterField, filterOp, filterValue));
     }
 }

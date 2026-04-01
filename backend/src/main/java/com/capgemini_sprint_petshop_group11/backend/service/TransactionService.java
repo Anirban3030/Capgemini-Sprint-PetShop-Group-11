@@ -3,7 +3,6 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
 import java.util.List;
 import java.util.Map;
-import org.springframework.data.domain.Page;
 
 public interface TransactionService {
     List<TransactionDTO> getAll();
@@ -18,6 +17,8 @@ public interface TransactionService {
 
     List<TransactionDTO> getByStatus(String status);
 
+    List<TransactionDTO> getByCustomerId(Long customerId);
+
     List<TransactionDTO> getByPetId(Long petId);
 
     List<TransactionDTO> getByDate(java.util.Date date);
@@ -26,5 +27,4 @@ public interface TransactionService {
 
     List<Map<String, Object>> getProductsByCustomerName(String customerName);
 
-    Page<TransactionDTO> getPaginated(int page, int size, String sortField, String sortDir);
 }
