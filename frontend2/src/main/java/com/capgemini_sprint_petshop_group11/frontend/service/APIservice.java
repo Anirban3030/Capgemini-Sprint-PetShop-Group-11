@@ -29,38 +29,38 @@ public class APIservice {
     }
 
     public String executeEndpoint(EndpointInfo info, Map<String, String> formData) {
-         HttpMethod method = HttpMethod.valueOf(info.getMethod().toUpperCase());
+        HttpMethod method = HttpMethod.valueOf(info.getMethod().toUpperCase());
 
-         // DEBUG: Log incoming form data
-         System.out.println("=== DEBUG: executeEndpoint called ===");
-         System.out.println("Endpoint: " + info.getUrlPattern());
-         System.out.println("Method: " + method);
-         System.out.println("Form Data Received: " + formData);
+        // DEBUG: Log incoming form data
+        System.out.println("=== DEBUG: executeEndpoint called ===");
+        System.out.println("Endpoint: " + info.getUrlPattern());
+        System.out.println("Method: " + method);
+        System.out.println("Form Data Received: " + formData);
 
-         // 1. Resolve path variables — skip if value is blank
-         String resolvedUrl = info.getUrlPattern();
-         for (EndpointParam p : info.getParams()) {
-             if (p.isPathVariable()) {
-                 String val = formData.getOrDefault(p.getName(), "").trim();
-                 if (val.isEmpty()) {
-                     return "Error: path variable '" + p.getName() + "' is required but was not provided.";
-                 }
-                 resolvedUrl = resolvedUrl.replace("{" + p.getName() + "}", val);
-             }
-         }
+        // 1. Resolve path variables — skip if value is blank
+        String resolvedUrl = info.getUrlPattern();
+        for (EndpointParam p : info.getParams()) {
+            if (p.isPathVariable()) {
+                String val = formData.getOrDefault(p.getName(), "").trim();
+                if (val.isEmpty()) {
+                    return "Error: path variable '" + p.getName() + "' is required but was not provided.";
+                }
+                resolvedUrl = resolvedUrl.replace("{" + p.getName() + "}", val);
+            }
+        }
 
-         // 2. Collect non-path params
-         Map<String, Object> payload = new HashMap<>();
-         for (EndpointParam p : info.getParams()) {
-             if (!p.isPathVariable()) {
-                 String val = formData.get(p.getName());
-                 System.out.println("Param: " + p.getName() + " => " + val);
-                 if (val != null && !val.trim().isEmpty()) {
-                     payload.put(p.getName(), castValue(p, val.trim()));
-                 }
-             }
-         }
-         System.out.println("Final Payload: " + payload);
+        // 2. Collect non-path params
+        Map<String, Object> payload = new HashMap<>();
+        for (EndpointParam p : info.getParams()) {
+            if (!p.isPathVariable()) {
+                String val = formData.get(p.getName());
+                System.out.println("Param: " + p.getName() + " => " + val);
+                if (val != null && !val.trim().isEmpty()) {
+                    payload.put(p.getName(), castValue(p, val.trim()));
+                }
+            }
+        }
+        System.out.println("Final Payload: " + payload);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -68,24 +68,22 @@ public class APIservice {
         String finalUrl;
 
         // 3. GET/DELETE → query params via UriComponentsBuilder (handles encoding)
-         //    POST/PUT/PATCH → JSON body
-         if (method == HttpMethod.GET || method == HttpMethod.DELETE) {
-             UriComponentsBuilder builder = UriComponentsBuilder
-                     .fromHttpUrl(backendUrl + resolvedUrl);
-             for (Map.Entry<String, Object> e : payload.entrySet()) {
-                 builder.queryParam(e.getKey(), e.getValue());
-             }
-             finalUrl = builder.toUriString();
-             System.out.println("Final URL (GET): " + finalUrl);
-             requestEntity = new HttpEntity<>(headers);
-         } else {
-             finalUrl = backendUrl + resolvedUrl;
-             System.out.println("Final URL (POST/PUT/PATCH): " + finalUrl);
-             System.out.println("Request Body: " + payload);
-             requestEntity = new HttpEntity<>(payload, headers);
-         }
-
-
+        // POST/PUT/PATCH → JSON body
+        if (method == HttpMethod.GET || method == HttpMethod.DELETE) {
+            UriComponentsBuilder builder = UriComponentsBuilder
+                    .fromHttpUrl(backendUrl + resolvedUrl);
+            for (Map.Entry<String, Object> e : payload.entrySet()) {
+                builder.queryParam(e.getKey(), e.getValue());
+            }
+            finalUrl = builder.toUriString();
+            System.out.println("Final URL (GET): " + finalUrl);
+            requestEntity = new HttpEntity<>(headers);
+        } else {
+            finalUrl = backendUrl + resolvedUrl;
+            System.out.println("Final URL (POST/PUT/PATCH): " + finalUrl);
+            System.out.println("Request Body: " + payload);
+            requestEntity = new HttpEntity<>(payload, headers);
+        }
 
         try {
             ResponseEntity<String> response = restTemplate.exchange(
