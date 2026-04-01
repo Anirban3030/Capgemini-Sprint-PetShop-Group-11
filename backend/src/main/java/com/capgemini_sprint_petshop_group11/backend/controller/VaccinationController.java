@@ -2,9 +2,12 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.VaccinationService;
-import org.springframework.data.domain.Page;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,51 +19,43 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/vaccinations")
 @CrossOrigin("*")
 @RequiredArgsConstructor
+@Validated
 public class VaccinationController {
 
     private final VaccinationService service;
 
     @GetMapping
-    public List<VaccinationDTO> getAll() {
-        return service.getAll();
+    public ResponseEntity<List<VaccinationDTO>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public VaccinationDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<VaccinationDTO> getById(@PathVariable @Min(1) Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<VaccinationDTO> create(@RequestBody VaccinationDTO dto) {
+    public ResponseEntity<VaccinationDTO> create(@Valid @RequestBody VaccinationDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public VaccinationDTO update(@PathVariable Long id, @RequestBody VaccinationDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<VaccinationDTO> update(@PathVariable @Min(1) Long id, @Valid @RequestBody VaccinationDTO dto) {
+        return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public VaccinationDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
-        return service.patch(id, fields);
+    public ResponseEntity<VaccinationDTO> patch(@PathVariable @Min(1) Long id, @RequestBody Map<String, Object> fields) {
+        return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/search/name")
-    public List<VaccinationDTO> getByName(@RequestParam String name) {
-        return service.getByName(name);
+    public ResponseEntity<List<VaccinationDTO>> getByName(@RequestParam @NotBlank String name) {
+        return ResponseEntity.ok(service.getByName(name));
     }
 
     @GetMapping("/search/availability")
-    public List<VaccinationDTO> getByAvailability(@RequestParam Boolean available) {
-        return service.getByAvailability(available);
-    }
-
-    @GetMapping("/page")
-    public Page<VaccinationDTO> getPaginated(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "vaccinationId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+    public ResponseEntity<List<VaccinationDTO>> getByAvailability(@RequestParam Boolean available) {
+        return ResponseEntity.ok(service.getByAvailability(available));
     }
 }

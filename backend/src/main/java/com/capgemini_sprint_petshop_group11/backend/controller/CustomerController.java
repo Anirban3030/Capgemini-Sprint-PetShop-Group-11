@@ -2,9 +2,10 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.CustomerDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.CustomerService;
-import org.springframework.data.domain.Page;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,61 +16,53 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/customers")
 @CrossOrigin("*")
 @RequiredArgsConstructor
+@Validated
 public class CustomerController {
 
     private final CustomerService service;
 
     @GetMapping
-    public List<CustomerDTO> getAll() {
-        return service.getAll();
+    public ResponseEntity<List<CustomerDTO>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public CustomerDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<CustomerDTO> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<CustomerDTO> create(@RequestBody CustomerDTO dto) {
+    public ResponseEntity<CustomerDTO> create(@Valid @RequestBody CustomerDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public CustomerDTO update(@PathVariable Long id, @RequestBody CustomerDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<CustomerDTO> update(@PathVariable Long id, @Valid @RequestBody CustomerDTO dto) {
+        return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public CustomerDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
-        return service.patch(id, fields);
+    public ResponseEntity<CustomerDTO> patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
+        return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/search/firstName")
-    public List<CustomerDTO> getByFirstName(@RequestParam String name) {
-        return service.getByFirstName(name);
+    public ResponseEntity<List<CustomerDTO>> getByFirstName(@RequestParam("firstName") String firstName) {
+        return ResponseEntity.ok(service.getByFirstName(firstName));
     }
 
     @GetMapping("/search/lastName")
-    public List<CustomerDTO> getByLastName(@RequestParam String name) {
-        return service.getByLastName(name);
+    public ResponseEntity<List<CustomerDTO>> getByLastName(@RequestParam("lastName") String lastName) {
+        return ResponseEntity.ok(service.getByLastName(lastName));
     }
 
     @GetMapping("/search/email")
-    public List<CustomerDTO> getByEmail(@RequestParam String email) {
-        return service.getByEmail(email);
+    public ResponseEntity<List<CustomerDTO>> getByEmail(@RequestParam String email) {
+        return ResponseEntity.ok(service.getByEmail(email));
     }
 
     @GetMapping("/search/phone")
-    public List<CustomerDTO> getByPhoneNumber(@RequestParam String phone) {
-        return service.getByPhoneNumber(phone);
-    }
-
-    @GetMapping("/page")
-    public Page<CustomerDTO> getPaginated(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "customerId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+    public ResponseEntity<List<CustomerDTO>> getByPhoneNumber(@RequestParam("phoneNumber") String phoneNumber) {
+        return ResponseEntity.ok(service.getByPhoneNumber(phoneNumber));
     }
 }

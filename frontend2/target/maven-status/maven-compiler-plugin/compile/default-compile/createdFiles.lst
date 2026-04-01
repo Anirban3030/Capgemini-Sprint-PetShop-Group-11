@@ -1,0 +1,13 @@
+com\capgemini_sprint_petshop_group11\frontend\controller\MemberController.class
+com\capgemini_sprint_petshop_group11\frontend\controller\EntityController.class
+com\capgemini_sprint_petshop_group11\frontend\model\EntityGroup.class
+com\capgemini_sprint_petshop_group11\frontend\model\Member.class
+com\capgemini_sprint_petshop_group11\frontend\model\EndpointParam.class
+com\capgemini_sprint_petshop_group11\frontend\controller\HomeController.class
+com\capgemini_sprint_petshop_group11\frontend\model\EndpointInfo.class
+com\capgemini_sprint_petshop_group11\frontend\controller\EndpointController.class
+com\capgemini_sprint_petshop_group11\frontend\FrontendApplication.class
+com\capgemini_sprint_petshop_group11\frontend\service\APIservice.class
+com\capgemini_sprint_petshop_group11\frontend\service\MemberService.class
+com\capgemini_sprint_petshop_group11\frontend\FrontendApplication$1.class
+com\capgemini_sprint_petshop_group11\frontend\service\EntityService.class

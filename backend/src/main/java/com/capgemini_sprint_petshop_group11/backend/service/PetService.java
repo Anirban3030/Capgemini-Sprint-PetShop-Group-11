@@ -3,8 +3,6 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.data.domain.Page;
-
 import com.capgemini_sprint_petshop_group11.backend.dto.GroomingServiceDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.PetDTO;
 import com.capgemini_sprint_petshop_group11.backend.dto.VaccinationDTO;
@@ -21,5 +19,4 @@ public interface PetService {
     List<PetDTO> getPetsByAge(Integer age);
     List<GroomingServiceDTO> getPetGroomingServices(Long id);
     List<VaccinationDTO> getPetVaccinations(Long id);
-    Page<PetDTO> getPaginated(int page, int size, String sortField, String sortDir);
 }

@@ -1,77 +1,70 @@
 package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.TransactionDTO;
-import com.capgemini_sprint_petshop_group11.backend.service.CustomerService;
 import com.capgemini_sprint_petshop_group11.backend.service.TransactionService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 
 @RestController
 @RequestMapping("/transactions")
 @CrossOrigin("*")
 @RequiredArgsConstructor
+@Validated
 public class TransactionController {
 
     private final TransactionService service;
-    private final CustomerService customerService;
 
     @GetMapping
-    public List<TransactionDTO> getAll() {
-        return service.getAll();
+    public ResponseEntity<List<TransactionDTO>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public TransactionDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<TransactionDTO> getById(@PathVariable @Min(1) Long id) {
+        return ResponseEntity.ok(service.getById(id));
     }
 
     @PostMapping
-    public ResponseEntity<TransactionDTO> create(@RequestBody TransactionDTO dto) {
+    public ResponseEntity<TransactionDTO> create(@Valid @RequestBody TransactionDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public TransactionDTO update(@PathVariable Long id, @RequestBody TransactionDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<TransactionDTO> update(@PathVariable @Min(1) Long id, @Valid @RequestBody TransactionDTO dto) {
+        return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
-    public TransactionDTO patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
-        return service.patch(id, fields);
+    public ResponseEntity<TransactionDTO> patch(@PathVariable @Min(1) Long id, @RequestBody Map<String, Object> fields) {
+        return ResponseEntity.ok(service.patch(id, fields));
     }
 
     @GetMapping("/customer/{customerId}")
-    public List<TransactionDTO> getCustomerTransactions(@PathVariable Long customerId) {
-        return customerService.getCustomerTransactions(customerId);
+    public ResponseEntity<List<TransactionDTO>> getCustomerTransactions(@PathVariable("customerId") @Min(1) Long customerId) {
+        return ResponseEntity.ok(service.getByCustomerId(customerId));
     }
 
     @GetMapping("/search/status")
-    public List<TransactionDTO> getByStatus(@RequestParam String status) {
-        return service.getByStatus(status);
+    public ResponseEntity<List<TransactionDTO>> getByStatus(@RequestParam @NotBlank String status) {
+        return ResponseEntity.ok(service.getByStatus(status));
     }
 
     @GetMapping("/search/by-product")
-    public List<Map<String, Object>> getCustomersByProduct(@RequestParam String name) {
-        return service.getCustomersByProductName(name);
+    public ResponseEntity<List<Map<String, Object>>> getCustomersByProduct(@RequestParam("name") @NotBlank String productName) {
+        return ResponseEntity.ok(service.getCustomersByProductName(productName));
     }
 
     @GetMapping("/search/by-customer")
-    public List<Map<String, Object>> getProductsByCustomer(@RequestParam String name) {
-        return service.getProductsByCustomerName(name);
-    }
-
-    @GetMapping("/page")
-    public Page<TransactionDTO> getPaginated(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "transactionId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir) {
-        return service.getPaginated(page, size, sortField, sortDir);
+    public ResponseEntity<List<Map<String, Object>>> getProductsByCustomer(@RequestParam("name") @NotBlank String customerName) {
+        return ResponseEntity.ok(service.getProductsByCustomerName(customerName));
     }
 }

@@ -1,11 +1,10 @@
 package com.capgemini_sprint_petshop_group11.backend.entity;
 
 import jakarta.persistence.*;
+
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import lombok.*;
 
 
 @Entity
@@ -27,7 +26,9 @@ public class Pet {
     private String breed;
 
     private Integer age;
+
     private Double price;
+
 
     @Column(columnDefinition = "TEXT")
     private String description;
@@ -35,7 +36,7 @@ public class Pet {
     @Column(name = "image_url", length = 255)
     private String imageUrl;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private PetCategory category;
 

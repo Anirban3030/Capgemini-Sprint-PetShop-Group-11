@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import java.util.List;
 
@@ -31,7 +32,11 @@ public class EmployeeControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
+        validator.afterPropertiesSet();
+        mockMvc = MockMvcBuilders.standaloneSetup(controller)
+                .setValidator(validator)
+                .build();
     }
 
     private EmployeeDTO sample() {
@@ -39,9 +44,20 @@ public class EmployeeControllerTest {
         e.setEmployeeId(1L);
         e.setFirstName("John");
         e.setLastName("Doe");
+        e.setPosition("Manager");
         e.setEmail("john@test.com");
+        e.setPhoneNumber("1234567890");
         return e;
     }
+
+    // Reusable valid JSON body matching all @NotBlank constraints:
+    // firstName, lastName, position, email are mandatory
+    // phoneNumber is optional but must match pattern if provided
+    private static final String VALID_JSON = "{\"firstName\":\"John\"," +
+            "\"lastName\":\"Doe\"," +
+            "\"position\":\"Manager\"," +
+            "\"email\":\"john@test.com\"," +
+            "\"phoneNumber\":\"1234567890\"}";
 
     @Test
     void getAll() throws Exception {
@@ -59,16 +75,18 @@ public class EmployeeControllerTest {
     @Test
     void create() throws Exception {
         when(service.create(any())).thenReturn(sample());
-        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"john@test.com\"}"))
+        mockMvc.perform(post("/employees")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
                 .andExpect(status().isCreated());
     }
 
     @Test
     void update() throws Exception {
         when(service.update(eq(1L), any())).thenReturn(sample());
-        mockMvc.perform(put("/employees/1").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"firstName\":\"John\",\"lastName\":\"Doe\",\"email\":\"john@test.com\"}"))
+        mockMvc.perform(put("/employees/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(VALID_JSON))
                 .andExpect(status().isOk());
     }
 
@@ -83,14 +101,14 @@ public class EmployeeControllerTest {
     @Test
     void searchFirstName() throws Exception {
         when(service.getByFirstName("John")).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/employees/search/firstName").param("name", "John"))
+        mockMvc.perform(get("/employees/search/firstName").param("firstName", "John"))
                 .andExpect(status().isOk());
     }
 
     @Test
     void searchLastName() throws Exception {
         when(service.getByLastName("Doe")).thenReturn(List.of(sample()));
-        mockMvc.perform(get("/employees/search/lastName").param("name", "Doe"))
+        mockMvc.perform(get("/employees/search/lastName").param("lastName", "Doe"))
                 .andExpect(status().isOk());
     }
 
@@ -98,6 +116,41 @@ public class EmployeeControllerTest {
     void searchEmail() throws Exception {
         when(service.getByEmail("john@test.com")).thenReturn(List.of(sample()));
         mockMvc.perform(get("/employees/search/email").param("email", "john@test.com"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void searchPhoneNumber() throws Exception {
+        when(service.getByPhoneNumber("1234567890")).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/employees/search/phone").param("phoneNumber", "1234567890"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void searchByAddressStreet() throws Exception {
+        when(service.getByAddressStreet("Main St")).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/employees/search/address/street").param("street", "Main St"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void searchByAddressCity() throws Exception {
+        when(service.getByAddressCity("Springfield")).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/employees/search/address/city").param("city", "Springfield"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void searchByAddressState() throws Exception {
+        when(service.getByAddressState("IL")).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/employees/search/address/state").param("state", "IL"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void searchByAddressZipCode() throws Exception {
+        when(service.getByAddressZipCode("62704")).thenReturn(List.of(sample()));
+        mockMvc.perform(get("/employees/search/address/zipcode").param("zipCode", "62704"))
                 .andExpect(status().isOk());
     }
 }

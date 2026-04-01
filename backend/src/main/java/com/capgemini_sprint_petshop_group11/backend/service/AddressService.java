@@ -3,7 +3,6 @@ package com.capgemini_sprint_petshop_group11.backend.service;
 import com.capgemini_sprint_petshop_group11.backend.dto.AddressDTO;
 import java.util.List;
 import java.util.Map;
-import org.springframework.data.domain.Page;
 
 public interface AddressService {
     List<AddressDTO> getAll();
@@ -24,5 +23,4 @@ public interface AddressService {
 
     List<AddressDTO> getByZipCode(String zipCode);
 
-    Page<AddressDTO> getPaginated(int page, int size, String sortField, String sortDir);
 }

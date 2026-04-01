@@ -2,7 +2,8 @@ package com.capgemini_sprint_petshop_group11.backend.controller;
 
 import com.capgemini_sprint_petshop_group11.backend.dto.PetCategoryDTO;
 import com.capgemini_sprint_petshop_group11.backend.service.PetCategoryService;
-import org.springframework.data.domain.Page;
+import jakarta.validation.Valid;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/categories")
 @CrossOrigin("*")
 @RequiredArgsConstructor
+@Validated
 public class CategoryController {
 
     private final PetCategoryService service;
@@ -31,29 +33,17 @@ public class CategoryController {
     }
 
     @PostMapping
-    public ResponseEntity<PetCategoryDTO> create(@RequestBody PetCategoryDTO dto) {
+    public ResponseEntity<PetCategoryDTO> create(@Valid @RequestBody PetCategoryDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PetCategoryDTO> update(@PathVariable Long id, @RequestBody PetCategoryDTO dto) {
+    public ResponseEntity<PetCategoryDTO> update(@PathVariable Long id, @Valid @RequestBody PetCategoryDTO dto) {
         return ResponseEntity.ok(service.update(id, dto));
     }
 
     @PatchMapping("/{id}")
     public ResponseEntity<PetCategoryDTO> patch(@PathVariable Long id, @RequestBody Map<String, Object> fields) {
         return ResponseEntity.ok(service.patch(id, fields));
-    }
-
-    @GetMapping("/page")
-    public ResponseEntity<Page<PetCategoryDTO>> getPaginated(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "categoryId") String sortField,
-            @RequestParam(defaultValue = "asc") String sortDir,
-            @RequestParam(required = false) String filterField,
-            @RequestParam(required = false, defaultValue = "eq") String filterOp,
-            @RequestParam(required = false) String filterValue) {
-        return ResponseEntity.ok(service.getPaginated(page, size, sortField, sortDir, filterField, filterOp, filterValue));
     }
 }
