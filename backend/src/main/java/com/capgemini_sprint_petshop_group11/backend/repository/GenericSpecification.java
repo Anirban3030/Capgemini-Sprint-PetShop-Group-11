@@ -7,10 +7,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
-/**
- * Generic specification for filtering paginated results.
- * Supports gt (greater than), lt (less than), and eq (equals) operations.
- */
+
 public class GenericSpecification<T> implements Specification<T> {
 
     private final String field;
